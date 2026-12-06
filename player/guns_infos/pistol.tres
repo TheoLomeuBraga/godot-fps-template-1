@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="GunInfo" format=3 uid="uid://dj35b63agox77"]
+
+[ext_resource type="Texture2D" uid="uid://djbh0xc8k3gri" path="res://icons/wepons/pistol.png" id="1_2g1w0"]
+[ext_resource type="PackedScene" uid="uid://1uip5jk8ugjy" path="res://player/guns/pistol/pistol.tscn" id="1_r4nrw"]
+[ext_resource type="PackedScene" uid="uid://yv6fu5f1ggef" path="res://vfx/particles/generic_bullet_hole.tscn" id="2_2g1w0"]
+[ext_resource type="PackedScene" uid="uid://1w3803e0ftg4" path="res://player/projectiles/generic_ray.tscn" id="3_ajuqy"]
+[ext_resource type="Script" uid="uid://dsfbwvui8fvt4" path="res://scripts/projectile_info.gd" id="4_yvjab"]
+[ext_resource type="PackedScene" uid="uid://ba1mcyj3x0ipw" path="res://vfx/particles/generic_muzle_flash.tscn" id="5_hjbc3"]
+[ext_resource type="AudioStream" uid="uid://dhqkd551hs46n" path="res://sfx/guns/gun_pistol_shot_silenced_03.wav" id="6_ajuqy"]
+[ext_resource type="Script" uid="uid://5ihhl4vr45q5" path="res://scripts/gun_info.gd" id="7_oly01"]
+[ext_resource type="AudioStream" uid="uid://bbrqi45d5fnle" path="res://sfx/guns/pistol_reload.wav" id="8_ajuqy"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yllr7"]
+radius = 0.2
+
+[sub_resource type="Resource" id="Resource_boad6"]
+script = ExtResource("4_yvjab")
+damage = 10
+distance = 50.0
+model = ExtResource("3_ajuqy")
+collision_shape = SubResource("SphereShape3D_yllr7")
+ricochet = 1
+hit_wall_effect = ExtResource("2_2g1w0")
+sound = ExtResource("6_ajuqy")
+spawn_effect = ExtResource("5_hjbc3")
+metadata/_custom_type_script = "uid://dsfbwvui8fvt4"
+
+[resource]
+script = ExtResource("7_oly01")
+name = "pistol"
+icon = ExtResource("1_2g1w0")
+model = ExtResource("1_r4nrw")
+reload_time = 0.8
+reload_audio = ExtResource("8_ajuqy")
+fire_rate = 0.1
+spread = 0.01
+projectile_info = SubResource("Resource_boad6")
+metadata/_custom_type_script = "uid://5ihhl4vr45q5"

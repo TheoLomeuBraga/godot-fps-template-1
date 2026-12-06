@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dqoy4sfpn04u4"]
+
+[ext_resource type="PackedScene" uid="uid://dvt2vf5xps1ef" path="res://player/guns/gun_animations.glb" id="1_48oxl"]
+[ext_resource type="Script" uid="uid://xxmk7o3vw7pm" path="res://player/guns/gun_animations.gd" id="2_11vt6"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_11vt6"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6g0na"]
+animation = &"fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1avwm"]
+animation = &"drop_wepon"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 1.0
+loop_mode = 0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e8lve"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_11vt6"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_1avwm"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_6g0na"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_11vt6"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_5epvn"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_11vt6"]
+graph_offset = Vector2(267.3844, 159.86752)
+nodes/output/position = Vector2(1240, 100)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_e8lve")
+nodes/Animation/position = Vector2(-320, -60)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_11vt6")
+"nodes/Animation 2/position" = Vector2(-660, 240)
+nodes/walk/node = SubResource("AnimationNodeBlend2_6g0na")
+nodes/walk/position = Vector2(20, 60)
+nodes/walk_speed/node = SubResource("AnimationNodeTimeScale_5epvn")
+nodes/walk_speed/position = Vector2(-440, 260)
+nodes/fall/node = SubResource("AnimationNodeOneShot_1avwm")
+nodes/fall/position = Vector2(400, 60)
+"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_6g0na")
+"nodes/Animation 3/position" = Vector2(120, 320)
+"nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_1avwm")
+"nodes/Animation 4/position" = Vector2(500, 360)
+nodes/drop_wepon_state/node = SubResource("AnimationNodeBlend2_11vt6")
+nodes/drop_wepon_state/position = Vector2(848.29333, 179.49983)
+"nodes/walk_speed 2/node" = SubResource("AnimationNodeTimeScale_11vt6")
+"nodes/walk_speed 2/position" = Vector2(-220, 220)
+node_connections = [&"output", 0, &"drop_wepon_state", &"walk", 0, &"Animation", &"walk", 1, &"walk_speed 2", &"walk_speed", 0, &"Animation 2", &"fall", 0, &"walk", &"fall", 1, &"Animation 3", &"drop_wepon_state", 0, &"fall", &"drop_wepon_state", 1, &"Animation 4", &"walk_speed 2", 0, &"walk_speed"]
+
+[node name="gun_animations" unique_id=1748344616 instance=ExtResource("1_48oxl")]
+script = ExtResource("2_11vt6")
+drop_wepon_state = null
+
+[node name="gun" parent="." index="0" unique_id=85427632]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.49178916, -0.87071425, 0, 0.87071425, 0.49178916, 0, -0.22471148, -0.4540035)
+visible = false
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=676520534]
+tree_root = SubResource("AnimationNodeBlendTree_11vt6")
+anim_player = NodePath("../AnimationPlayer")
+parameters/walk/blend_amount = 0.0
+parameters/walk_speed/scale = 1.0
+parameters/fall/active = false
+parameters/fall/internal_active = false
+parameters/fall/request = 0
+parameters/drop_wepon_state/blend_amount = 1.0
+"parameters/walk_speed 2/scale" = 1.0

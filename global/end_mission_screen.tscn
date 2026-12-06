@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cbaglgsyf415n"]
+
+[ext_resource type="Script" uid="uid://ttyatldj7oqp" path="res://global/end_mission_screen.gd" id="1_j0puu"]
+[ext_resource type="FontFile" uid="uid://diqsycbodxyvh" path="res://fonts/Beyond The Stars.ttf" id="2_p1y3r"]
+
+[node name="EndMissionScreen" type="Control" unique_id=1088372901]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_j0puu")
+
+[node name="name" type="Label" parent="." unique_id=175499258]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.42000002
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_p1y3r")
+theme_override_font_sizes/font_size = 32
+text = "aaaaaaaaaaaaaaaa"
+horizontal_alignment = 1
+vertical_alignment = 1

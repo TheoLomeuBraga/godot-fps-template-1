@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://wkjhrg6pd3om"]
+
+[ext_resource type="Script" uid="uid://cst6wjhs5nufi" path="res://menus/pause_menu/pause_menu.gd" id="1_5ndmu"]
+[ext_resource type="Theme" uid="uid://i5imjmvu0okg" path="res://menus/visual_assets/settings_theme.tres" id="1_vpjwo"]
+[ext_resource type="FontFile" uid="uid://dibdffhvfs4xp" path="res://fonts/Big Bangs Italic.ttf" id="2_jwttc"]
+[ext_resource type="StyleBox" uid="uid://cm71orfag8gix" path="res://menus/visual_assets/os_window_frame.tres" id="2_l3nas"]
+[ext_resource type="PackedScene" uid="uid://c6maixkr7kd8f" path="res://menus/settings/settings_menu.tscn" id="3_qd56w"]
+[ext_resource type="PackedScene" uid="uid://b3wethnl3u8j3" path="res://menus/save_manager_menu/save_manager_menu.tscn" id="6_vpjwo"]
+
+[node name="PauseMenu" type="Control" unique_id=242854174]
+process_mode = 3
+z_index = 11
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_vpjwo")
+script = ExtResource("1_5ndmu")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="." unique_id=1399788978]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.30200002
+anchor_top = 0.37
+anchor_right = 0.67200005
+anchor_bottom = 0.95000005
+offset_left = -0.2000122
+offset_right = -0.20004272
+offset_bottom = -3.0517578e-05
+theme_override_styles/panel = ExtResource("2_l3nas")
+
+[node name="Label" type="Label" parent="Panel" unique_id=1515177138]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.638
+anchor_right = 1.072
+anchor_bottom = -0.407
+offset_top = 0.01600647
+offset_right = 0.015991211
+offset_bottom = 26.424004
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_fonts/font = ExtResource("2_jwttc")
+theme_override_font_sizes/font_size = 64
+text = "[PAUSE]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=2033093165]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="continue" type="Button" parent="Panel/VBoxContainer" unique_id=772802498]
+layout_mode = 2
+text = "Continue"
+
+[node name="load_chekpoint" type="Button" parent="Panel/VBoxContainer" unique_id=1768427634]
+layout_mode = 2
+text = "load chekpoint"
+
+[node name="load_save" type="Button" parent="Panel/VBoxContainer" unique_id=116560781]
+layout_mode = 2
+text = "load save"
+
+[node name="settings" type="Button" parent="Panel/VBoxContainer" unique_id=491010044]
+layout_mode = 2
+text = "settings"
+
+[node name="main_menu" type="Button" parent="Panel/VBoxContainer" unique_id=658197274]
+layout_mode = 2
+text = "main menu"
+
+[node name="quit_game" type="Button" parent="Panel/VBoxContainer" unique_id=237807483]
+layout_mode = 2
+text = "quit game"
+
+[node name="SettingsMenu" parent="." unique_id=1210625486 instance=ExtResource("3_qd56w")]
+visible = false
+layout_mode = 1
+
+[node name="SaveManagerMenu" parent="." unique_id=151196667 instance=ExtResource("6_vpjwo")]
+visible = false
+layout_mode = 1

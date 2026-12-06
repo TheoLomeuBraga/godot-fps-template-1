@@ -1,0 +1,281 @@
+[gd_scene format=3 uid="uid://cmovbyta1eiev"]
+
+[ext_resource type="Script" uid="uid://bxdeemne5uvd5" path="res://player/player.gd" id="1_65viv"]
+[ext_resource type="Script" uid="uid://hird11mmihta" path="res://player/player_movement.gd" id="1_oul6g"]
+[ext_resource type="PackedScene" uid="uid://cy1o6s4fa4vaf" path="res://player/player_model/player_model.tscn" id="1_rkbax"]
+[ext_resource type="Script" uid="uid://sph487wn7ajs" path="res://player/gun_control.gd" id="2_g1dw6"]
+[ext_resource type="Script" uid="uid://5ihhl4vr45q5" path="res://scripts/gun_info.gd" id="3_qjkh3"]
+[ext_resource type="Resource" uid="uid://jwojm6qxkp58" path="res://player/guns_infos/baton.tres" id="5_jd2rm"]
+[ext_resource type="Script" uid="uid://u7trxdlheisb" path="res://scripts/stats.gd" id="6_g6k8r"]
+[ext_resource type="Resource" uid="uid://dj35b63agox77" path="res://player/guns_infos/pistol.tres" id="6_q28gw"]
+[ext_resource type="Resource" uid="uid://dem71dr1rlwrg" path="res://player/guns_infos/shotgun.tres" id="7_bjvpn"]
+[ext_resource type="PackedScene" uid="uid://wkjhrg6pd3om" path="res://menus/pause_menu/pause_menu.tscn" id="7_boad6"]
+[ext_resource type="Resource" uid="uid://c88dvsbpk87vj" path="res://player/guns_infos/overheat.tres" id="8_s7qer"]
+[ext_resource type="Script" uid="uid://bfyobwpw3ksw6" path="res://player/interaction_manager.gd" id="9_8t03j"]
+[ext_resource type="Resource" uid="uid://sjs512xc2p86" path="res://player/guns_infos/smg.tres" id="9_g4c7l"]
+[ext_resource type="Resource" uid="uid://r6noy65ufg7w" path="res://player/guns_infos/charge_rifle.tres" id="10_knn7v"]
+[ext_resource type="Resource" uid="uid://cpba80l67eqi7" path="res://player/guns_infos/sniper_rifle.tres" id="11_7pqkx"]
+[ext_resource type="Resource" uid="uid://30nuv77dfkrw" path="res://player/guns_infos/granade_launchers.tres" id="12_uw77l"]
+[ext_resource type="Script" uid="uid://dpd01jqjejiah" path="res://player/health_save_ajust.gd" id="15_ge24q"]
+[ext_resource type="PackedScene" uid="uid://dorjo8ltyx0xu" path="res://player/feedback/damage_feedback.tscn" id="18_65viv"]
+[ext_resource type="Script" uid="uid://brp5cu6cliq7y" path="res://player/key_card_inventory.gd" id="18_b8hi5"]
+[ext_resource type="Script" uid="uid://22jtt45ukdq3" path="res://player/hud.gd" id="18_bjvpn"]
+[ext_resource type="PackedScene" uid="uid://bgj5iinfg2d3o" path="res://player/wepon_wheel/wepon_wheel.tscn" id="19_c35mf"]
+[ext_resource type="FontFile" uid="uid://diqsycbodxyvh" path="res://fonts/Beyond The Stars.ttf" id="19_g4c7l"]
+[ext_resource type="PackedScene" uid="uid://dlnyg5l63jrh3" path="res://player/vignette/vignette.tscn" id="20_bjvpn"]
+[ext_resource type="Script" uid="uid://culmdi2hkb2q7" path="res://player/stair_ajust.gd" id="21_x7c3f"]
+[ext_resource type="Texture2D" uid="uid://jbvmkoc8ckg2" path="res://icons/key_cards/red.png" id="23_2uvqg"]
+[ext_resource type="Script" uid="uid://b1scge6qir6b0" path="res://player/checkpoint_indicator.gd" id="23_b8hi5"]
+[ext_resource type="Script" uid="uid://35kdvchxyl1e" path="res://player/keys_display.gd" id="23_jd2rm"]
+[ext_resource type="Texture2D" uid="uid://bbbpaoir27y73" path="res://icons/key_cards/yellow.png" id="24_5ejfk"]
+[ext_resource type="PackedScene" uid="uid://dkoy4ochougw" path="res://menus/game_over/game_over.tscn" id="24_7pqkx"]
+[ext_resource type="Texture2D" uid="uid://fut03nmxiku2" path="res://icons/key_cards/blue.png" id="25_jd2rm"]
+[ext_resource type="Script" uid="uid://c2u3ml5220gl8" path="res://scripts/persistence_syncronizers/transform_sync.gd" id="25_knn7v"]
+[ext_resource type="PackedScene" uid="uid://s8a5gxxvg64q" path="res://menus/hint/hint.tscn" id="27_q28gw"]
+[ext_resource type="Script" uid="uid://bg6qpmgiv5ory" path="res://player/player_settings_sync.gd" id="27_uw77l"]
+[ext_resource type="Script" uid="uid://dvup0i08imxoq" path="res://player/gun_viewport_manager.gd" id="32_5ejfk"]
+[ext_resource type="PackedScene" uid="uid://be0qprkejsf2x" path="res://menus/debug_menu/debug_menu.tscn" id="35_q28gw"]
+[ext_resource type="Script" uid="uid://3ctjue081uod" path="res://player/clock.gd" id="36_ge24q"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kqu6x"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qjkh3"]
+albedo_color = Color(0.0885599, 0.0885599, 0.0885599, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qjkh3"]
+material = SubResource("StandardMaterial3D_qjkh3")
+top_radius = 0.01
+bottom_radius = 0.01
+height = 1.0
+radial_segments = 4
+rings = 0
+
+[node name="Player" type="CharacterBody3D" unique_id=696039800]
+collision_mask = 3
+script = ExtResource("1_65viv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=112577337]
+shape = SubResource("CapsuleShape3D_kqu6x")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2057433009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+cull_mask = 1
+doppler_tracking = 2
+fov = 90.0
+near = 0.001
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="Camera3D" unique_id=2147351980]
+remote_path = NodePath("../../wepon_layer/SubViewportContainer/SubViewport/Camera3D")
+
+[node name="PlayerModel" parent="Camera3D" unique_id=83597824 instance=ExtResource("1_rkbax")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.23062402, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=220714997]
+target_position = Vector3(0, 0, -100)
+
+[node name="GunControl" type="Node" parent="Camera3D" unique_id=816634884 node_paths=PackedStringArray("body", "player_movement", "player_model", "camera", "target_raycast")]
+script = ExtResource("2_g1dw6")
+body = NodePath("../..")
+player_movement = NodePath("../../PlayerMovement")
+player_model = NodePath("../PlayerModel")
+camera = NodePath("..")
+inventory_order = Array[ExtResource("3_qjkh3")]([ExtResource("5_jd2rm"), ExtResource("6_q28gw"), ExtResource("7_bjvpn"), ExtResource("9_g4c7l"), ExtResource("10_knn7v"), ExtResource("8_s7qer"), ExtResource("11_7pqkx"), ExtResource("12_uw77l")])
+inventory = Dictionary[ExtResource("3_qjkh3"), bool]({
+ExtResource("5_jd2rm"): true,
+ExtResource("6_q28gw"): true
+})
+target_raycast = NodePath("../RayCast3D")
+start_gun = 1
+
+[node name="PlayerMovement" type="Node" parent="." unique_id=494941887 node_paths=PackedStringArray("camera", "model", "grapple_raycast", "grapple_hope")]
+script = ExtResource("1_oul6g")
+camera = NodePath("../Camera3D")
+model = NodePath("../Camera3D/PlayerModel")
+grapple_raycast = NodePath("../Camera3D/RayCast3D")
+grapple_hope = NodePath("../grapple_hope")
+
+[node name="Stats" type="Node" parent="." unique_id=598903094]
+script = ExtResource("6_g6k8r")
+faction = 0
+metadata/_custom_type_script = "uid://u7trxdlheisb"
+
+[node name="health_save_ajust" type="Node" parent="Stats" unique_id=1127287469]
+script = ExtResource("15_ge24q")
+
+[node name="InteractionManager" type="Node" parent="." unique_id=1023676887 node_paths=PackedStringArray("interaction_ray")]
+process_mode = 4
+script = ExtResource("9_8t03j")
+interaction_ray = NodePath("../Camera3D/RayCast3D")
+
+[node name="TransformPersistenceSync" type="Node" parent="." unique_id=1944443529]
+script = ExtResource("25_knn7v")
+metadata/_custom_type_script = "uid://c2u3ml5220gl8"
+
+[node name="PlayerSettingsSync" type="Node" parent="." unique_id=1532792228]
+script = ExtResource("27_uw77l")
+metadata/_custom_type_script = "uid://bg6qpmgiv5ory"
+
+[node name="KeyCardInventory" type="Node" parent="." unique_id=1881607180]
+script = ExtResource("18_b8hi5")
+
+[node name="grapple_hope" type="Node3D" parent="." unique_id=626555924]
+visible = false
+
+[node name="grapple_hope" type="MeshInstance3D" parent="grapple_hope" unique_id=1792813853]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.5)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_qjkh3")
+
+[node name="Vignette" parent="." unique_id=697527882 instance=ExtResource("20_bjvpn")]
+vignette_color = Color(0, 0, 0, 0)
+
+[node name="wepon_layer" type="Control" parent="." unique_id=627942019]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("18_bjvpn")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="wepon_layer" unique_id=1508226697 node_paths=PackedStringArray("player_model")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+script = ExtResource("32_5ejfk")
+player_model = NodePath("../../Camera3D/PlayerModel")
+
+[node name="SubViewport" type="SubViewport" parent="wepon_layer/SubViewportContainer" unique_id=1330509499]
+transparent_bg = true
+handle_input_locally = false
+scaling_3d_mode = 5
+size = Vector2i(600, 400)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="wepon_layer/SubViewportContainer/SubViewport" unique_id=2132762123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+cull_mask = 2
+fov = 90.0
+
+[node name="health_display" type="RichTextLabel" parent="wepon_layer" unique_id=738843361]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.85700005
+anchor_right = 0.19700001
+anchor_bottom = 1.0
+offset_top = -0.1000061
+offset_right = -0.20000458
+theme_override_constants/outline_size = 4
+theme_override_fonts/normal_font = ExtResource("19_g4c7l")
+theme_override_fonts/bold_font = ExtResource("19_g4c7l")
+theme_override_fonts/bold_italics_font = ExtResource("19_g4c7l")
+theme_override_fonts/italics_font = ExtResource("19_g4c7l")
+theme_override_fonts/mono_font = ExtResource("19_g4c7l")
+bbcode_enabled = true
+text = "9999"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ammon_display" type="RichTextLabel" parent="wepon_layer" unique_id=1475917363]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.794
+anchor_top = 0.85700005
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.4000244
+offset_top = -0.1000061
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 4
+theme_override_fonts/normal_font = ExtResource("19_g4c7l")
+theme_override_fonts/bold_font = ExtResource("19_g4c7l")
+theme_override_fonts/bold_italics_font = ExtResource("19_g4c7l")
+theme_override_fonts/italics_font = ExtResource("19_g4c7l")
+theme_override_fonts/mono_font = ExtResource("19_g4c7l")
+bbcode_enabled = true
+text = "999/999"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="keys_display" type="HBoxContainer" parent="wepon_layer" unique_id=561625643]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.032
+anchor_top = 0.795
+anchor_right = 0.17
+anchor_bottom = 0.85700005
+offset_left = -0.20000076
+offset_bottom = 0.19998169
+script = ExtResource("23_jd2rm")
+
+[node name="red" type="TextureRect" parent="wepon_layer/keys_display" unique_id=1896634011]
+layout_mode = 2
+texture = ExtResource("23_2uvqg")
+expand_mode = 3
+
+[node name="yellow" type="TextureRect" parent="wepon_layer/keys_display" unique_id=1745084329]
+layout_mode = 2
+texture = ExtResource("24_5ejfk")
+expand_mode = 3
+
+[node name="blue" type="TextureRect" parent="wepon_layer/keys_display" unique_id=1141558033]
+layout_mode = 2
+texture = ExtResource("25_jd2rm")
+expand_mode = 3
+
+[node name="Hint" parent="." unique_id=1916195400 instance=ExtResource("27_q28gw")]
+
+[node name="checkpoint_indicator" type="Node" parent="." unique_id=1966268061]
+script = ExtResource("23_b8hi5")
+
+[node name="DamageFeedback" parent="." unique_id=2126208292 node_paths=PackedStringArray("stats") instance=ExtResource("18_65viv")]
+visible = false
+stats = NodePath("../Stats")
+
+[node name="WeponWheel" parent="." unique_id=819414874 node_paths=PackedStringArray("gun_control", "player_movement") instance=ExtResource("19_c35mf")]
+visible = false
+gun_control = NodePath("../Camera3D/GunControl")
+player_movement = NodePath("../PlayerMovement")
+
+[node name="PauseMenu" parent="." unique_id=242854174 instance=ExtResource("7_boad6")]
+visible = false
+
+[node name="GameOver" parent="." unique_id=462071331 instance=ExtResource("24_7pqkx")]
+visible = false
+
+[node name="DebugMenu" parent="." unique_id=455788738 instance=ExtResource("35_q28gw")]
+visible = false
+
+[node name="stair_ajust" type="Node3D" parent="." unique_id=1886815830]
+script = ExtResource("21_x7c3f")
+
+[node name="a" type="RayCast3D" parent="stair_ajust" unique_id=929068960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.562)
+target_position = Vector3(0, -0.4, 0)
+
+[node name="b" type="RayCast3D" parent="stair_ajust" unique_id=465938391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.84150493, 0)
+target_position = Vector3(0, 0, -0.6)
+
+[node name="clock" type="Label" parent="." unique_id=408326055]
+visible = false
+texture_filter = 1
+anchors_preset = -1
+anchor_right = 0.21700001
+anchor_bottom = 0.21000001
+offset_right = -0.2000122
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "10000"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("36_ge24q")
+
+[connection signal="dead" from="Stats" to="PlayerMovement" method="die"]
+[connection signal="dead" from="Stats" to="GameOver" method="gameover"]

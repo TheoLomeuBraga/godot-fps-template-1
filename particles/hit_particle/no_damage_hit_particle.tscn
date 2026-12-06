@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://b4xvrm8mxnxts"]
+
+[ext_resource type="Texture2D" uid="uid://bpx1ptt8i0ybh" path="res://particles/hit_particle/hit_effect.png" id="1_heyji"]
+[ext_resource type="Script" uid="uid://btjwrydlhnj0y" path="res://particles/start_emiting.gd" id="2_ustjs"]
+[ext_resource type="AudioStream" uid="uid://lrql4dsb7sdh" path="res://particles/hit_particle/hit_fail.wav" id="3_heyji"]
+
+[sub_resource type="Curve" id="Curve_sbw2j"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.087837845, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_wnubv"]
+curve = SubResource("Curve_sbw2j")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sbw2j"]
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_wnubv")
+color = Color(0.31499583, 0.3149958, 0.3149958, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wnubv"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_heyji")
+texture_filter = 0
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_cumbm"]
+material = SubResource("StandardMaterial3D_wnubv")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1vahj"]
+random_pitch = 1.3348398
+streams_count = 1
+stream_0/stream = ExtResource("3_heyji")
+
+[node name="HitParticle" type="GPUParticles3D" unique_id=142146666]
+emitting = false
+amount = 1
+lifetime = 0.2
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_sbw2j")
+draw_pass_1 = SubResource("QuadMesh_cumbm")
+script = ExtResource("2_ustjs")
+
+[node name="DeathTimer" type="Timer" parent="." unique_id=959790308]
+wait_time = 0.2
+one_shot = true
+autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2077805071]
+stream = SubResource("AudioStreamRandomizer_1vahj")
+volume_db = -5.0
+autoplay = true
+bus = &"SFX"
+
+[connection signal="timeout" from="DeathTimer" to="." method="queue_free"]

@@ -1,0 +1,578 @@
+[gd_scene format=3 uid="uid://cphjkxcxek3bc"]
+
+[ext_resource type="PackedScene" uid="uid://c35hgt6pug6n7" path="res://enemys/generic_enemy/model/generic_enemy.glb" id="1_0bvgo"]
+[ext_resource type="AnimationLibrary" uid="uid://bfqniusro05l3" path="res://enemys/template_psx_charter.glb" id="2_g4v7r"]
+[ext_resource type="Script" uid="uid://cea0b0nwd7qe8" path="res://enemys/generic_enemy/model/generic_enemy.gd" id="2_sq4vr"]
+[ext_resource type="Script" uid="uid://8eq3m6bfvh5g" path="res://enemys/navegator.gd" id="3_vhdk8"]
+[ext_resource type="Script" uid="uid://u7trxdlheisb" path="res://scripts/stats.gd" id="4_vhdk8"]
+[ext_resource type="Script" uid="uid://cl2u3jq7l875k" path="res://enemys/generic_enemy/model/generic_enemy_behavior.gd" id="5_vhdk8"]
+[ext_resource type="Script" uid="uid://5ihhl4vr45q5" path="res://scripts/gun_info.gd" id="6_4qta4"]
+[ext_resource type="PackedScene" uid="uid://1uip5jk8ugjy" path="res://player/guns/pistol/pistol.tscn" id="7_7l60r"]
+[ext_resource type="PackedScene" uid="uid://yv6fu5f1ggef" path="res://vfx/particles/generic_bullet_hole.tscn" id="8_a23fe"]
+[ext_resource type="PackedScene" uid="uid://crso5fe0i24ix" path="res://player/projectiles/generic_bullet.tscn" id="9_7l60r"]
+[ext_resource type="Script" uid="uid://dsfbwvui8fvt4" path="res://scripts/projectile_info.gd" id="10_0cgij"]
+[ext_resource type="PackedScene" uid="uid://ba1mcyj3x0ipw" path="res://vfx/particles/generic_muzle_flash.tscn" id="11_b1tst"]
+[ext_resource type="PackedScene" uid="uid://1w3803e0ftg4" path="res://player/projectiles/generic_ray.tscn" id="12_1koiy"]
+[ext_resource type="AudioStream" uid="uid://bxj377qfpj65g" path="res://sfx/guns/gun_revolver_pistol_shot_04.wav" id="13_p33kv"]
+[ext_resource type="AudioStream" uid="uid://sd4v5su486fp" path="res://sfx/guns/gun_shotgun_shot_03.wav" id="14_yu61i"]
+[ext_resource type="AudioStream" uid="uid://c3pwe7782tqyd" path="res://sfx/guns/gun_rifle_sniper_shot_04.wav" id="15_26xxa"]
+[ext_resource type="AudioStream" uid="uid://dgr68gbp1vhd3" path="res://sfx/target.wav" id="15_b1tst"]
+[ext_resource type="AudioStream" uid="uid://cae3mads8fawt" path="res://sfx/open_fire.wav" id="16_tgt1f"]
+
+[sub_resource type="Animation" id="Animation_7l60r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hand_r:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.1, -0.132, 0.472)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hand_r:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-4.371139e-08, 1.5707964, 1.5707964)]
+}
+
+[sub_resource type="Animation" id="Animation_a23fe"]
+resource_name = "idle"
+step = 0.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hand_r:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.1, -0.132, 0.472)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hand_r:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-4.371139e-08, 1.5707964, 1.5707964)]
+}
+
+[sub_resource type="Animation" id="Animation_1koiy"]
+resource_name = "shot"
+length = 0.2
+step = 0.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("hand_r:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.1, -0.132, 0.472), Vector3(0.1, -0.132, 0.41), Vector3(0.1, -0.132, 0.472)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("hand_r:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-4.371139e-08, 1.5707964, 1.5707964), Vector3(0, 1.5707964, 1.3962634), Vector3(-4.371139e-08, 1.5707964, 1.5707964)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0cgij"]
+_data = {
+&"RESET": SubResource("Animation_7l60r"),
+&"idle": SubResource("Animation_a23fe"),
+&"shot": SubResource("Animation_1koiy")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qxkbx"]
+radius = 0.22172071
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4skoa"]
+radius = 0.33544922
+height = 0.90283203
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sq4vr"]
+radius = 0.23388672
+height = 1.1313477
+
+[sub_resource type="Shader" id="Shader_1koiy"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.7.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx, unshaded;
+
+
+uniform sampler2D gradient : source_color, filter_nearest, repeat_enable;
+uniform float time_speed = 1.0;
+
+void fragment() {
+	ALBEDO = texture(gradient,vec2(TIME*time_speed,0.0)).xyz;
+	
+}
+"
+
+[sub_resource type="Gradient" id="Gradient_1koiy"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.5)
+colors = PackedColorArray(1, 1, 0, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1koiy"]
+gradient = SubResource("Gradient_1koiy")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0cgij"]
+render_priority = 0
+shader = SubResource("Shader_1koiy")
+shader_parameter/gradient = SubResource("GradientTexture1D_1koiy")
+shader_parameter/time_speed = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_b2jhj"]
+material = SubResource("ShaderMaterial_0cgij")
+size = Vector3(0.01, 0.01, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tgt1f"]
+radius = 0.1
+
+[sub_resource type="Resource" id="Resource_0lqg2"]
+script = ExtResource("10_0cgij")
+faction = 1
+damage = 5
+speed = 15.0
+distance = 50.0
+model = ExtResource("9_7l60r")
+collision_shape = SubResource("SphereShape3D_tgt1f")
+hit_wall_effect = ExtResource("8_a23fe")
+spawn_effect = ExtResource("11_b1tst")
+metadata/_custom_type_script = "uid://dsfbwvui8fvt4"
+
+[sub_resource type="Resource" id="Resource_p33kv"]
+script = ExtResource("6_4qta4")
+model = ExtResource("7_7l60r")
+ammon_consumption = -1
+ammon_capacity = -1
+fire_rate = 0.5
+spread = 0.01
+projectile_info = SubResource("Resource_0lqg2")
+metadata/_custom_type_script = "uid://5ihhl4vr45q5"
+
+[sub_resource type="Resource" id="Resource_7l60r"]
+script = ExtResource("10_0cgij")
+faction = 1
+damage = 2
+speed = 10.0
+distance = 50.0
+model = ExtResource("9_7l60r")
+collision_shape = SubResource("SphereShape3D_tgt1f")
+hit_wall_effect = ExtResource("8_a23fe")
+spawn_effect = ExtResource("11_b1tst")
+metadata/_custom_type_script = "uid://dsfbwvui8fvt4"
+
+[sub_resource type="Resource" id="Resource_a23fe"]
+script = ExtResource("6_4qta4")
+model = ExtResource("7_7l60r")
+ammon_capacity = 15
+reload_time = 2.0
+fire_rate = 0.2
+spread = 0.05
+projectile_info = SubResource("Resource_7l60r")
+metadata/_custom_type_script = "uid://5ihhl4vr45q5"
+
+[sub_resource type="Resource" id="Resource_1koiy"]
+script = ExtResource("10_0cgij")
+faction = 1
+damage = 5
+speed = 10.0
+distance = 50.0
+model = ExtResource("9_7l60r")
+collision_shape = SubResource("SphereShape3D_tgt1f")
+hit_wall_effect = ExtResource("8_a23fe")
+spawn_effect = ExtResource("11_b1tst")
+metadata/_custom_type_script = "uid://dsfbwvui8fvt4"
+
+[sub_resource type="Resource" id="Resource_0cgij"]
+script = ExtResource("6_4qta4")
+model = ExtResource("7_7l60r")
+ammon_consumption = -1
+ammon_capacity = -1
+bullets_per_shot = 5
+fire_rate = 1.0
+spread = 0.5
+projectile_info = SubResource("Resource_1koiy")
+metadata/_custom_type_script = "uid://5ihhl4vr45q5"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_a23fe"]
+radius = 0.1
+
+[sub_resource type="Resource" id="Resource_b1tst"]
+script = ExtResource("10_0cgij")
+faction = 1
+damage = 20
+distance = 50.0
+model = ExtResource("12_1koiy")
+collision_shape = SubResource("SphereShape3D_a23fe")
+hit_wall_effect = ExtResource("8_a23fe")
+spawn_effect = ExtResource("11_b1tst")
+metadata/_custom_type_script = "uid://dsfbwvui8fvt4"
+
+[sub_resource type="Resource" id="Resource_tgt1f"]
+script = ExtResource("6_4qta4")
+model = ExtResource("7_7l60r")
+ammon_consumption = -1
+ammon_capacity = -1
+fire_rate = 4.0
+spread = 0.01
+projectile_info = SubResource("Resource_b1tst")
+metadata/_custom_type_script = "uid://5ihhl4vr45q5"
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_gjmkn"]
+random_pitch = 1.3348398
+streams_count = 1
+stream_0/stream = ExtResource("13_p33kv")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bt0gd"]
+random_pitch = 1.3348398
+streams_count = 1
+stream_0/stream = ExtResource("14_yu61i")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vpjwo"]
+random_pitch = 1.3348398
+streams_count = 2
+stream_0/stream = ExtResource("13_p33kv")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xotp6"]
+random_pitch = 1.3348398
+streams_count = 1
+stream_0/stream = ExtResource("15_26xxa")
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vhdk8"]
+animation = &"template_psx_charter/walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b1tst"]
+animation = &"template_psx_charter/dash"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4qta4"]
+animation = &"template_psx_charter/idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1koiy"]
+animation = &"template_psx_charter/damage_air"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0cgij"]
+animation = &"template_psx_charter/damage_air_fall"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b1tst"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tgt1f"]
+xfade_time = 0.1
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_0lqg2"]
+states/Start/position = Vector2(13, 100)
+states/template_psx_charter_damage_air/node = SubResource("AnimationNodeAnimation_1koiy")
+states/template_psx_charter_damage_air/position = Vector2(279, 114)
+states/template_psx_charter_damage_air_fall/node = SubResource("AnimationNodeAnimation_0cgij")
+states/template_psx_charter_damage_air_fall/position = Vector2(675, 114)
+transitions = ["Start", "template_psx_charter_damage_air", SubResource("AnimationNodeStateMachineTransition_b1tst"), "template_psx_charter_damage_air", "template_psx_charter_damage_air_fall", SubResource("AnimationNodeStateMachineTransition_tgt1f")]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_afoh3"]
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_0ju12"]
+xfade_time = 0.1
+input_0/name = "idle"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "walk"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_0cgij"]
+xfade_time = 0.2
+input_0/name = "alive"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "death"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_nuspp"]
+nodes/output/position = Vector2(520, 120)
+nodes/Transition/node = SubResource("AnimationNodeTransition_0ju12")
+nodes/Transition/position = Vector2(-44.85575, 135.11926)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_4qta4")
+nodes/Animation/position = Vector2(-620, 60)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_vhdk8")
+"nodes/Animation 2/position" = Vector2(-940, 240)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_afoh3")
+nodes/TimeScale/position = Vector2(-420, 280)
+nodes/death_state/node = SubResource("AnimationNodeTransition_0cgij")
+nodes/death_state/position = Vector2(320, 200)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_0lqg2")
+nodes/StateMachine/position = Vector2(-200, 440)
+"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_b1tst")
+"nodes/Animation 3/position" = Vector2(280.64084, 514.3691)
+node_connections = [&"output", 0, &"death_state", &"Transition", 0, &"Animation", &"Transition", 1, &"TimeScale", &"TimeScale", 0, &"Animation 2", &"death_state", 0, &"Transition", &"death_state", 1, &"StateMachine"]
+
+[node name="generic_enemy" unique_id=2136028321 instance=ExtResource("1_0bvgo")]
+collision_mask = 3
+script = ExtResource("2_sq4vr")
+
+[node name="GeneralSkeleton" parent="metarig" parent_id_path=PackedInt32Array(638617318) index="0" unique_id=1288108791]
+bones/1/position = Vector3(0, 1.0080076, -0.05519998)
+bones/1/rotation = Quaternion(0.006736753, 0, 0, 0.99997735)
+bones/5/rotation = Quaternion(-1.6763806e-08, 0, 0, 1)
+bones/6/rotation = Quaternion(-1.4901161e-08, 0, 0, 1)
+bones/7/rotation = Quaternion(-2.2351744e-08, -1.5699826e-29, 0, 1)
+bones/9/rotation = Quaternion(0.09015636, 0.7385351, -0.66576993, 0.05646326)
+bones/10/rotation = Quaternion(-0.09359646, -0.70072556, -0.05998583, 0.7047163)
+bones/11/rotation = Quaternion(2.3283059e-10, 0.70710677, 2.3283059e-10, 0.70710677)
+bones/13/rotation = Quaternion(-0.09015125, 0.7385364, -0.6657698, -0.056457408)
+bones/14/rotation = Quaternion(-0.09359646, 0.70072556, 0.05998583, 0.7047163)
+bones/15/rotation = Quaternion(-7.2177504e-09, -0.70710677, 7.2177504e-09, 0.70710677)
+bones/18/rotation = Quaternion(2.192556e-08, 0.018642144, 0.9998262, -2.1264804e-10)
+bones/19/rotation = Quaternion(-7.4895866e-16, 0.9996426, -0.026734106, 2.7912262e-15)
+bones/20/rotation = Quaternion(-7.322891e-16, 0.70710677, -0.70710677, -2.829312e-16)
+bones/23/rotation = Quaternion(2.192556e-08, 0.018642144, 0.9998262, -2.1264804e-10)
+bones/24/rotation = Quaternion(-5.0139697e-16, 0.9996426, -0.026734106, 3.1698218e-15)
+bones/25/rotation = Quaternion(-1.522828e-15, 0.70710677, -0.70710677, -8.07185e-16)
+
+[node name="spine_006" parent="metarig/GeneralSkeleton" index="0" unique_id=1653540270]
+transform = Transform3D(1, 7.018369e-37, -3.139965e-29, -4.2305106e-31, 0.99990916, -0.013473089, 3.1396802e-29, 0.01347309, 0.9999091, 9.6707895e-15, 1.778261, 0.03508584)
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="metarig/GeneralSkeleton/spine_006" index="1" unique_id=961889202]
+remote_path = NodePath("../../../../headCol")
+
+[node name="hand_R" parent="metarig/GeneralSkeleton" index="1" unique_id=669927605]
+transform = Transform3D(-8.940697e-08, 5.052425e-08, 1, 0.9999997, -7.450581e-09, 1.4901161e-07, 4.284084e-08, 0.99999976, -3.0966476e-08, -0.09529998, 1.4502827, 0.45301118)
+
+[node name="Cube_002" parent="metarig/GeneralSkeleton/hand_R" index="0" unique_id=974386258]
+visible = false
+
+[node name="Cube_003" parent="metarig/GeneralSkeleton/hand_R" index="1" unique_id=931563212]
+visible = false
+
+[node name="Cube_005" parent="metarig/GeneralSkeleton/hand_R" index="3" unique_id=141302616]
+visible = false
+
+[node name="upper_arm_R" parent="metarig/GeneralSkeleton" index="2" unique_id=1710436471]
+transform = Transform3D(-0.016005546, 0.17779517, 0.9839374, 0.8895745, -0.44675985, 0.09519899, 0.45650965, 0.8768093, -0.15101139, -0.19529998, 1.5822716, -0.018959604)
+
+[node name="Cube_008" parent="metarig/GeneralSkeleton/upper_arm_R" index="1" unique_id=1211982380]
+visible = false
+
+[node name="Cube_009" parent="metarig/GeneralSkeleton/upper_arm_R" index="2" unique_id=1851006063]
+visible = false
+
+[node name="Cube_010" parent="metarig/GeneralSkeleton/upper_arm_R" index="3" unique_id=2113390326]
+visible = false
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="metarig/GeneralSkeleton/upper_arm_R" index="4" unique_id=689308533]
+transform = Transform3D(0.993757, -0.002980709, -0.111527175, 0.00027996302, 0.9997065, -0.024224944, 0.11156666, 0.024042562, 0.99346614, 0, 0, 0)
+remote_path = NodePath("../../../../ik_targets")
+update_rotation = false
+update_scale = false
+
+[node name="torso" type="BoneAttachment3D" parent="metarig/GeneralSkeleton" index="4" unique_id=1525469665]
+transform = Transform3D(1, 0, 0, 0, 0.9999092, -0.013473199, 0, 0.013473199, 0.9999092, 3.9013474e-15, 1.2902437, 0.003407929)
+bone_name = "Chest"
+bone_idx = 3
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="metarig/GeneralSkeleton/torso" index="0" unique_id=1713866282]
+remote_path = NodePath("../../../../bodyCol")
+
+[node name="torso2" type="BoneAttachment3D" parent="metarig/GeneralSkeleton" index="5" unique_id=1485705511]
+bone_name = "Root"
+bone_idx = 0
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="metarig/GeneralSkeleton/torso2" index="0" unique_id=345309252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5675022, 0)
+remote_path = NodePath("../../../../legCol")
+
+[node name="arm_r" type="TwoBoneIK3D" parent="metarig/GeneralSkeleton" index="6" unique_id=1507506675]
+setting_count = 1
+settings/0/target_node = NodePath("../../../ik_targets/hand_r")
+settings/0/pole_node = NodePath("../../../ik_targets/pole_r")
+settings/0/root_bone_name = "RightUpperArm"
+settings/0/root_bone = 13
+settings/0/middle_bone_name = "RightLowerArm"
+settings/0/middle_bone = 14
+settings/0/pole_direction = 0
+settings/0/end_bone_name = "RightHand"
+settings/0/end_bone = 15
+settings/0/use_virtual_end = false
+settings/0/extend_end_bone = false
+
+[node name="arm_l" type="TwoBoneIK3D" parent="metarig/GeneralSkeleton" index="7" unique_id=1788349302]
+influence = 0.0
+setting_count = 1
+settings/0/target_node = NodePath("../../../ik_targets/hand_r/hand_l")
+settings/0/pole_node = NodePath("../../../ik_targets/pole_l")
+settings/0/root_bone_name = "LeftUpperArm"
+settings/0/root_bone = 9
+settings/0/middle_bone_name = "LeftLowerArm"
+settings/0/middle_bone = 10
+settings/0/pole_direction = 0
+settings/0/end_bone_name = "LeftHand"
+settings/0/end_bone = 11
+settings/0/use_virtual_end = false
+settings/0/extend_end_bone = false
+
+[node name="hand_r" type="CopyTransformModifier3D" parent="metarig/GeneralSkeleton" index="8" unique_id=1151658365]
+setting_count = 1
+settings/0/amount = 1.0
+settings/0/apply_bone_name = "RightHand"
+settings/0/apply_bone = 15
+settings/0/reference_type = 1
+settings/0/reference_node = NodePath("../../../ik_targets/hand_r")
+settings/0/copy = 7
+settings/0/axes = 7
+settings/0/invert = 0
+settings/0/additive = false
+
+[node name="hand_l" type="CopyTransformModifier3D" parent="metarig/GeneralSkeleton" index="9" unique_id=358229802]
+influence = 0.0
+setting_count = 1
+settings/0/amount = 1.0
+settings/0/apply_bone_name = "LeftHand"
+settings/0/apply_bone = 11
+settings/0/reference_type = 1
+settings/0/reference_node = NodePath("../../../ik_targets/hand_r/hand_l")
+settings/0/copy = 7
+settings/0/axes = 7
+settings/0/invert = 0
+settings/0/additive = false
+
+[node name="ik_targets" type="Node3D" parent="." index="2" unique_id=507026232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19529998, 1.5822716, -0.018959604)
+
+[node name="pole_r" type="Node3D" parent="ik_targets" index="0" unique_id=1711970916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.632, 0.1)
+
+[node name="pole_l" type="Node3D" parent="ik_targets" index="1" unique_id=103999357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4068135, -1.6318793, 1)
+
+[node name="hand_r" type="Node3D" parent="ik_targets" index="2" unique_id=30923670]
+transform = Transform3D(-4.3711385e-08, 4.3711392e-08, 1, 1, -4.371139e-08, 4.371139e-08, 4.3711392e-08, 1, -4.371139e-08, 0.1, -0.132, 0.472)
+
+[node name="hand_l" type="Node3D" parent="ik_targets/hand_r" index="0" unique_id=2025398051]
+transform = Transform3D(-0.99990225, 0.0036188338, 0.013505422, -0.013982015, -0.25879374, -0.96583134, -8.126125e-08, -0.9659258, 0.25881904, 0.04555106, 0.27125227, 0.10642028)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ik_targets" index="3" unique_id=531709758]
+libraries/ = SubResource("AnimationLibrary_0cgij")
+speed_scale = 2.0
+
+[node name="headCol" type="CollisionShape3D" parent="." index="3" unique_id=636685667]
+transform = Transform3D(1, 7.018369e-37, -3.139965e-29, -4.2305106e-31, 0.99990916, -0.013473089, 3.1396802e-29, 0.01347309, 0.9999091, 9.6707895e-15, 1.778261, 0.03508584)
+shape = SubResource("SphereShape3D_qxkbx")
+
+[node name="bodyCol" type="CollisionShape3D" parent="." index="4" unique_id=2102293165]
+transform = Transform3D(1, 0, 0, 0, 0.9999092, -0.013473199, 0, 0.013473199, 0.9999092, 3.9013474e-15, 1.2902437, 0.003407929)
+shape = SubResource("CapsuleShape3D_4skoa")
+
+[node name="legCol" type="CollisionShape3D" parent="." index="5" unique_id=1214016759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5675022, 0)
+shape = SubResource("CapsuleShape3D_sq4vr")
+
+[node name="muzle" type="Marker3D" parent="." index="6" unique_id=1946111130]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.07964563, 1.5839192, 0.6149086)
+
+[node name="player_visualizer" type="RayCast3D" parent="muzle" index="0" unique_id=472269526]
+target_position = Vector3(0, 0, -100)
+
+[node name="lazer" type="MeshInstance3D" parent="muzle" index="1" unique_id=1233564420]
+transform = Transform3D(0.7071067, -0.7071067, 0, 0.7071067, 0.7071067, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_b2jhj")
+
+[node name="sniper_ray_ajust" type="RayCast3D" parent="muzle" index="2" unique_id=1778158317]
+target_position = Vector3(0, 0, -100)
+
+[node name="Navegator" type="NavigationAgent3D" parent="." index="7" unique_id=2106074931]
+script = ExtResource("3_vhdk8")
+rotation_speed = 6.0
+speed = 6.0
+metadata/_custom_type_script = "uid://8eq3m6bfvh5g"
+
+[node name="Stats" type="Node" parent="." index="8" unique_id=196265892 node_paths=PackedStringArray("multplyer_areas")]
+script = ExtResource("4_vhdk8")
+multplyer_areas = {
+NodePath("../headCol"): 5.0
+}
+damage_type_multplyer = Dictionary[int, float]({
+1: 2.0
+})
+metadata/_custom_type_script = "uid://u7trxdlheisb"
+
+[node name="GenericEnemyBehavior" type="Node" parent="." index="9" unique_id=924475051]
+script = ExtResource("5_vhdk8")
+guns = Dictionary[int, ExtResource("6_4qta4")]({
+0: SubResource("Resource_p33kv"),
+1: SubResource("Resource_a23fe"),
+2: SubResource("Resource_0cgij"),
+3: SubResource("Resource_tgt1f")
+})
+guns_sfx = Dictionary[int, AudioStream]({
+0: SubResource("AudioStreamRandomizer_vpjwo"),
+1: SubResource("AudioStreamRandomizer_gjmkn"),
+2: SubResource("AudioStreamRandomizer_bt0gd"),
+3: SubResource("AudioStreamRandomizer_xotp6")
+})
+desired_distances = Dictionary[int, Vector3]({
+0: Vector3(1, 15, 20),
+1: Vector3(0, 10, 15),
+2: Vector3(0, 5, 10),
+3: Vector3(5, 25, 30)
+})
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="10" unique_id=828244533]
+libraries/template_psx_charter = ExtResource("2_g4v7r")
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="11" unique_id=111687981]
+tree_root = SubResource("AnimationNodeBlendTree_nuspp")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Transition/current_state = "idle"
+parameters/Transition/transition_request = ""
+parameters/Transition/current_index = 0
+parameters/TimeScale/scale = 3.0
+parameters/death_state/current_state = "alive"
+parameters/death_state/transition_request = ""
+parameters/death_state/current_index = 0
+
+[node name="sfx" type="Node3D" parent="." index="12" unique_id=459965787]
+
+[node name="target" type="AudioStreamPlayer3D" parent="sfx" index="0" unique_id=1516917272]
+stream = ExtResource("15_b1tst")
+bus = &"SFX"
+
+[node name="open_fire" type="AudioStreamPlayer3D" parent="sfx" index="1" unique_id=1815173519]
+stream = ExtResource("16_tgt1f")
+bus = &"SFX"

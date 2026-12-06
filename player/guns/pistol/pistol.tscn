@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://1uip5jk8ugjy"]
+
+[ext_resource type="PackedScene" uid="uid://cr8fgn04t3eey" path="res://player/guns/pistol/pistol.glb" id="1_6becj"]
+[ext_resource type="Script" uid="uid://uyx3n3xxv01s" path="res://player/guns/gun_model.gd" id="2_xco6c"]
+[ext_resource type="Script" uid="uid://ckec3yq1gbw7l" path="res://player/guns/gun_animation_tree/guns_animation_tree.gd" id="3_70rjn"]
+[ext_resource type="PackedScene" uid="uid://dqn4ykn8ndihk" path="res://vfx/guns/pistol_case_eject.tscn" id="3_dg4nr"]
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_70rjn"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dg4nr"]
+animation = &"shot"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5i0yt"]
+animation = &"shot_2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8dn23"]
+animation = &"none"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y2n1q"]
+animation = &"none"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_8g1my"]
+fadein_time = 0.1
+fadeout_time = 0.1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_md8bu"]
+animation = &"reload"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_4m1l7"]
+fadein_time = 0.1
+fadeout_time = 0.1
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_2kqyo"]
+fadein_time = 0.1
+fadeout_time = 0.1
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_5i0yt"]
+nodes/idle/node = SubResource("AnimationNodeAnimation_8dn23")
+nodes/idle/position = Vector2(-1240, 100)
+nodes/shot_1/node = SubResource("AnimationNodeOneShot_4m1l7")
+nodes/shot_1/position = Vector2(-920, 200)
+nodes/animation_shot_1/node = SubResource("AnimationNodeAnimation_dg4nr")
+nodes/animation_shot_1/position = Vector2(-1320, 360)
+nodes/Add2/node = SubResource("AnimationNodeAdd2_70rjn")
+nodes/Add2/position = Vector2(-380, 140)
+nodes/idle_2/node = SubResource("AnimationNodeAnimation_y2n1q")
+nodes/idle_2/position = Vector2(-1320, 560)
+nodes/shot_2/node = SubResource("AnimationNodeOneShot_2kqyo")
+nodes/shot_2/position = Vector2(-920, 540)
+nodes/animation_shot_2/node = SubResource("AnimationNodeAnimation_5i0yt")
+nodes/animation_shot_2/position = Vector2(-1260, 760)
+nodes/reload/node = SubResource("AnimationNodeAnimation_md8bu")
+nodes/reload/position = Vector2(-200, 340)
+nodes/play_reload/node = SubResource("AnimationNodeOneShot_8g1my")
+nodes/play_reload/position = Vector2(40, 180)
+node_connections = [&"output", 0, &"play_reload", &"shot_1", 0, &"idle", &"shot_1", 1, &"animation_shot_1", &"Add2", 0, &"shot_1", &"Add2", 1, &"shot_2", &"shot_2", 0, &"idle_2", &"shot_2", 1, &"animation_shot_2", &"play_reload", 0, &"Add2", &"play_reload", 1, &"reload"]
+
+[node name="pistol" unique_id=814942952 node_paths=PackedStringArray("gun", "muzles", "arm_l", "pole_l", "hand_l", "arm_r", "pole_r", "hand_r", "gun_animation_tree", "case_ejectors", "cross") instance=ExtResource("1_6becj")]
+script = ExtResource("2_xco6c")
+gun = NodePath("Armature/Skeleton3D")
+muzles = [NodePath("Armature/Skeleton3D/Bone/Cube/muzle")]
+arm_l = NodePath("arm_l")
+pole_l = NodePath("pole_l")
+hand_l = NodePath("Armature/Skeleton3D/Bone_003/hand_l")
+arm_r = NodePath("arm_r")
+pole_r = NodePath("pole_r")
+hand_r = NodePath("Armature/Skeleton3D/Bone/hand_r")
+gun_animation_tree = NodePath("GunsAnimationTree")
+case_ejectors = [NodePath("Armature/Skeleton3D/Bone_001/pistol_case_eject")]
+display_text = "22"
+cross = NodePath("CenterContainer")
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1951705500) index="0" unique_id=1379586975]
+bones/0/rotation = Quaternion(-2.9802326e-08, 1.1920928e-07, -2.5243543e-29, 1)
+bones/1/position = Vector3(-2.9975933e-10, 0.08906293, 0.0012572818)
+bones/2/position = Vector3(2.1316283e-15, 8.8817837e-16, 0.1)
+bones/2/rotation = Quaternion(-2.9802326e-08, 1.19209275e-07, -4.2351647e-22, 1)
+bones/3/position = Vector3(0.50000006, -0.50000006, -1.0000001)
+bones/3/rotation = Quaternion(-2.9802326e-08, 1.1920928e-07, -2.5243543e-29, 1)
+
+[node name="Bone_001" parent="Armature/Skeleton3D" index="0" unique_id=1297946487]
+transform = Transform3D(1, 1.4210855e-14, 1.5099573e-07, 1.5099572e-07, -5.9604638e-08, -0.9999998, -5.684342e-14, 0.9999998, -5.960467e-08, -6.661338e-16, 0.08906292, 0.0012572763)
+
+[node name="Cube_001" parent="Armature/Skeleton3D/Bone_001" index="0" unique_id=1355000978]
+cast_shadow = 0
+
+[node name="pistol_case_eject" parent="Armature/Skeleton3D/Bone_001" index="1" unique_id=1102110700 instance=ExtResource("3_dg4nr")]
+transform = Transform3D(1, -2.3716914e-20, -7.105425e-14, 2.3716923e-20, 0.9999997, 1.4210855e-14, 7.1054274e-14, -1.4210855e-14, 0.9999997, 8.881784e-16, 0.023, -0.010000005)
+
+[node name="Bone" parent="Armature/Skeleton3D" index="1" unique_id=1036934953]
+transform = Transform3D(1, -7.105427e-15, 2.3841855e-07, -7.1054274e-15, 0.99999994, 5.9604645e-08, -2.3841856e-07, -5.9604645e-08, 0.99999994, 0, 0, 0)
+
+[node name="Cube" parent="Armature/Skeleton3D/Bone" index="0" unique_id=718719343]
+cast_shadow = 0
+
+[node name="Cube_002" parent="Armature/Skeleton3D/Bone" index="1" unique_id=835346189]
+cast_shadow = 0
+
+[node name="Bone_002" parent="Armature/Skeleton3D" index="2" unique_id=366112782]
+transform = Transform3D(1, -7.105426e-15, 2.3841854e-07, -7.105428e-15, 0.99999994, 5.9604645e-08, -2.3841855e-07, -5.9604645e-08, 0.99999994, 2.1316283e-15, 8.8817837e-16, 0.1)
+
+[node name="Cube_003" parent="Armature/Skeleton3D/Bone_002" index="0" unique_id=483428875]
+cast_shadow = 0
+
+[node name="Bone_003" parent="Armature/Skeleton3D" index="3" unique_id=753370040]
+transform = Transform3D(1, -7.105427e-15, 2.3841855e-07, -7.1054274e-15, 0.99999994, 5.9604645e-08, -2.3841856e-07, -5.9604645e-08, 0.99999994, 0.50000006, -0.50000006, -1.0000001)
+
+[node name="AnimationPlayer" parent="." index="5" unique_id=1558787533]
+playback_default_blend_time = 0.1
+
+[node name="GunsAnimationTree" type="AnimationTree" parent="." index="6" unique_id=597042579]
+tree_root = SubResource("AnimationNodeBlendTree_5i0yt")
+anim_player = NodePath("../AnimationPlayer")
+parameters/shot_1/active = false
+parameters/shot_1/internal_active = false
+parameters/shot_1/request = 0
+parameters/Add2/add_amount = 0.0
+parameters/shot_2/active = true
+parameters/shot_2/internal_active = true
+parameters/shot_2/request = 0
+parameters/play_reload/active = false
+parameters/play_reload/internal_active = false
+parameters/play_reload/request = 0
+script = ExtResource("3_70rjn")
+metadata/_custom_type_script = "uid://ckec3yq1gbw7l"
+
+[node name="CenterContainer" type="CenterContainer" parent="." index="7" unique_id=262969854]
+visible = false
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="cross" type="Label" parent="CenterContainer" index="0" unique_id=1549415625]
+layout_mode = 2
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
