@@ -97,6 +97,18 @@ func iterate(node:Node):
 					
 					node.queue_free()
 					return
+				
+				"end_mission_camera":
+					
+					var camera : EndMissionCamera = EndMissionCamera.new()
+					camera.mission_name = node.get_meta("extras")["mission_name"]
+					node.get_parent().add_child(camera,true)
+					camera.owner = node.owner
+					camera.position = node.position
+					camera.rotation = node.rotation
+					
+					node.queue_free()
+					return
 		
 		for child in node.get_children():
 			iterate(child)

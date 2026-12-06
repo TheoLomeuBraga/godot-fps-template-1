@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://dvghrew43rlfm" path="res://levels/test_room/test_room_test.png" id="2_5v3tb"]
 [ext_resource type="Texture2D" uid="uid://dkfejcitudjir" path="res://levels/test_room/test_room_light_map.png" id="3_5v3tb"]
 [ext_resource type="Material" uid="uid://b87v34og4x40v" path="res://levels/fps_template_level_resources/debug/material/debug_area.tres" id="4_boldu"]
-[ext_resource type="Script" uid="uid://8fc5wkuba60s" path="res://scripts/end_mission_camera.gd" id="5_5nbqm"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_boldu"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -32,14 +31,8 @@ texture_filter = 1
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." index="0" unique_id=1401780366]
 environment = SubResource("Environment_ghtbd")
 
-[node name="Cube" parent="." index="1" unique_id=332435692]
+[node name="Cube" parent="." index="1" unique_id=1251367537]
 surface_material_override/0 = SubResource("StandardMaterial3D_5khks")
 
-[node name="MeshInstance3D" parent="Area3D" parent_id_path=PackedInt32Array(976132775) index="1" unique_id=1190021278]
+[node name="MeshInstance3D" parent="Area3D" parent_id_path=PackedInt32Array(2590083) index="1" unique_id=871128924]
 surface_material_override/0 = ExtResource("4_boldu")
-
-[node name="EndMissionCamera" type="Camera3D" parent="." index="11" unique_id=1089596630]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 28, 4, 0)
-script = ExtResource("5_5nbqm")
-mission_name = "test_room"
-metadata/_custom_type_script = "uid://8fc5wkuba60s"

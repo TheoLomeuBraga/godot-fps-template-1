@@ -2,7 +2,22 @@
 
 [ext_resource type="PackedScene" uid="uid://bwkoefr64041q" path="res://levels/test_room_2/test_room_2.glb" id="1_nfga1"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nfga1"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_a5ixa"]
+sky_material = SubResource("ProceduralSkyMaterial_nfga1")
+
+[sub_resource type="Environment" id="Environment_g3awk"]
+background_mode = 2
+sky = SubResource("Sky_a5ixa")
+glow_enabled = true
+
 [node name="test_room_2" unique_id=1923542543 instance=ExtResource("1_nfga1")]
 
-[node name="Sun" parent="." index="1" unique_id=108205842]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." index="0" unique_id=655728256]
+environment = SubResource("Environment_g3awk")
+
+[node name="Sun" parent="." index="2" unique_id=108205842]
 light_energy = 2.0
