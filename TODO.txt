@@ -1,4 +1,6 @@
-create second test cenary
+remove old train system
+
+add new train system
 
 remove wepon system
 
