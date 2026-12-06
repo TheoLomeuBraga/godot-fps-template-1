@@ -11,7 +11,7 @@ func light_ajust(node:Node) -> void:
 		l.light_energy = min(16.0,l.light_energy)
 		l.layers = 1 ^ (1<<1)
 
-func add_debug_area(parent:Node,size:Vector3,color:Color) -> MeshInstance3D:
+func add_area_visualizer(parent:Node,size:Vector3,color:Color) -> MeshInstance3D:
 	var ret : MeshInstance3D = MeshInstance3D.new()
 	parent.add_child(ret,true)
 	ret.owner = parent.owner
@@ -78,13 +78,24 @@ func iterate(node:Node):
 					
 					add_collision_shape_3D(point,node.scale*2)
 					
-					add_debug_area(point,node.scale*2,Color.YELLOW)
+					add_area_visualizer(point,node.scale*2,Color.YELLOW)
 					
 					node.queue_free()
 					return
 				
 				"scene_changer":
-					var destination : String = node.get_meta("extras")["destination"]
+					
+					var triger : ChangeSceneTriger = ChangeSceneTriger.new()
+					triger.next_scene = node.get_meta("extras")["destination"]
+					node.get_parent().add_child(triger,true)
+					triger.owner = node.owner
+					triger.position = node.position
+					triger.rotation = node.rotation
+					
+					add_collision_shape_3D(triger,node.scale*2)
+					add_area_visualizer(triger,node.scale*2,Color.BLACK)
+					
+					node.queue_free()
 					return
 		
 		for child in node.get_children():

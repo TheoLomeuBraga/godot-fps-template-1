@@ -5,6 +5,12 @@ func recive_damage(damage : int) -> void:
 	$Label3D.text = str(damage)
 	$Label3D.modulate = Color.RED
 
+
+@export var killable:bool = true
+func _ready() -> void:
+	if killable:
+		$Stats.dead.connect(queue_free)
+
 func _physics_process(delta: float) -> void:
 	velocity.y -= 9.8 * delta
 	if is_on_floor():

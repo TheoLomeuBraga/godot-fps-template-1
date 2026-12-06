@@ -1,7 +1,5 @@
 create second test cenary
 
-add scene transitions to scene importer script
-
 remove wepon system
 
 create a new wepon system

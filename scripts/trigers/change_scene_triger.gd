@@ -1,5 +1,5 @@
 extends Area3D
-class_name ChangeCeneTriger
+class_name ChangeSceneTriger
 
 @export_file("*.tscn") var next_scene : String
 
@@ -11,8 +11,9 @@ func on_body_entered(n:Node3D) -> void:
 	SaveManager.game_data["current_level"] = next_scene
 	SaveManager.save_game()
 	
-	EndMissionScreen.end()
-	await EndMissionScreen.ended
+	if EndMissionCamera.current_end_camera:
+		EndMissionScreen.end()
+		await EndMissionScreen.ended
 	
 	SceneManager.load_map(next_scene)
 	

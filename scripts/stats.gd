@@ -25,7 +25,7 @@ var vfx : ApplyDamageVfx
 
 @export var knock_back_multiplier : float = 1.0
 
-@export var last_damage_origen : Vector3
+var last_damage_origen : Vector3
 
 @export var full_heal_on_ready : bool = false
 
