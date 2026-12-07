@@ -73,7 +73,7 @@ void fragment() {
 "
 
 [sub_resource type="Gradient" id="Gradient_5v3tb"]
-colors = PackedColorArray(0, 0, 0, 0, 1, 1, 0, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_4skoa"]
 gradient = SubResource("Gradient_5v3tb")

@@ -150,6 +150,7 @@ func iterate(node:Node):
 					return
 				
 				"area_triger":
+					
 					var triger : AreaTriger = AreaTriger.new()
 					node.get_parent().add_child(triger,true)
 					triger.owner = node.owner
@@ -159,17 +160,28 @@ func iterate(node:Node):
 					add_collision_shape_3D(triger,node.scale)
 					add_area_visualizer(triger,node.scale,Color.AQUA)
 					
-					node.queue_free()
+					
+					#node.queue_free()
+					node.visible = false
 					return
 					
+					
 				"rail":
+					
 					
 					if used_rail_nodes.has(node):
 						node.queue_free()
 						return
 					
+					
+					
 					var path : Path3D = Path3D.new()
+					path.name = node.name
 					node.get_parent().add_child(path,true)
+					node.get_parent().remove_child(node)
+					
+					path.set_deferred("name",node.name)
+					
 					path.owner = node.owner
 					path.curve = Curve3D.new()
 					
@@ -178,15 +190,38 @@ func iterate(node:Node):
 					for n : Node in chain:
 						path.curve.add_point(n.position)
 					
-					if get_next_rail(chain[chain.size()-1]) == chain[0]:
+					if chain[chain.size()-1].get_meta("extras")["next"]["name"].replace(".","_") == chain[0].name:
 						path.curve.add_point(chain[0].position)
 					
 					node.queue_free()
 					return
 					
 				"train":
-					pass
-				
+					
+					
+					
+					var node_scale : Vector3 = node.scale
+					
+					var train : TrainTriger = TrainTriger.new()
+					node.get_parent().add_child(train,true)
+					train.owner = node.owner
+					train.rotation_mode = PathFollow3D.RotationMode.ROTATION_NONE
+					train.target = node.get_meta("extras")["rail"]["name"].replace(".","_")
+					train.speed = node.get_meta("extras")["speed"]
+					
+					node.reparent(train)
+					node.mesh = null
+					node.scale = node_scale
+					
+					var body : CharacterBody3D = CharacterBody3D.new()
+					train.add_child(body,true)
+					body.owner = node.owner
+					
+					add_collision_shape_3D(body,node.scale)
+					add_area_visualizer(body,node.scale,Color.WHITE)
+					
+					
+					
 				
 		
 		for child in node.get_children():
