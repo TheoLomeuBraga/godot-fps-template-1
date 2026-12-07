@@ -19,5 +19,5 @@ glow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." index="0" unique_id=655728256]
 environment = SubResource("Environment_g3awk")
 
-[node name="Sun" parent="." index="2" unique_id=108205842]
+[node name="Sun" parent="." index="3" unique_id=1216935681]
 light_energy = 2.0

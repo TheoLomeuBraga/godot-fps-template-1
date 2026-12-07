@@ -1,7 +1,9 @@
 @tool 
 extends EditorScenePostImport
 
+var tree:Node
 func _post_import(scene:Node):
+	tree = scene
 	iterate(scene)
 	return scene
 
@@ -46,6 +48,45 @@ func load_asset(base_node:Node,path:String) -> Node:
 	ret.rotation = base_node.rotation
 	return ret
 
+func look_for_node(parent:Node,name:String) -> Node:
+	
+	if not parent:
+		return null
+	
+	if parent.name == name:
+		return parent
+	
+	for c : Node in parent.get_children():
+		var ret : Node = look_for_node(c,name)
+		if ret:
+			return ret
+	
+	return null
+
+
+func get_next_rail(node:Node) -> Node:
+	if node.has_meta("extras") and node.get_meta("extras").has("type") and node.get_meta("extras")["type"] == "rail":
+		return look_for_node(tree,node.get_meta("extras")["next"]["name"].replace(".","_"))
+	return null
+
+var used_rail_nodes : Array[Node]
+
+func get_rail_chain(node:Node) -> Array[Node]:
+	var ret : Array[Node] = []
+	
+	var current : Node = node
+	while true:
+		
+		ret.push_back(current)
+		used_rail_nodes.push_back(current)
+		
+		var next : Node = get_next_rail(current)
+		if next and not used_rail_nodes.has(next):
+			current = next
+		else:
+			break
+	return ret
+
 func iterate(node:Node):
 	if node != null:
 		
@@ -54,7 +95,6 @@ func iterate(node:Node):
 		if node.has_meta("extras") and node.get_meta("extras").has("type"):
 			match node.get_meta("extras")["type"]:
 				"player_start":
-					
 					var player : Player = load_asset(node,"res://player/player.tscn")
 					player.rotation.y += PI
 					player.position.y += 1
@@ -76,9 +116,8 @@ func iterate(node:Node):
 					point.position = node.position
 					point.rotation = node.rotation
 					
-					add_collision_shape_3D(point,node.scale*2)
-					
-					add_area_visualizer(point,node.scale*2,Color.YELLOW)
+					add_collision_shape_3D(point,node.scale)
+					add_area_visualizer(point,node.scale,Color.YELLOW)
 					
 					node.queue_free()
 					return
@@ -92,8 +131,8 @@ func iterate(node:Node):
 					triger.position = node.position
 					triger.rotation = node.rotation
 					
-					add_collision_shape_3D(triger,node.scale*2)
-					add_area_visualizer(triger,node.scale*2,Color.BLACK)
+					add_collision_shape_3D(triger,node.scale)
+					add_area_visualizer(triger,node.scale,Color.BLACK)
 					
 					node.queue_free()
 					return
@@ -109,6 +148,46 @@ func iterate(node:Node):
 					
 					node.queue_free()
 					return
+				
+				"area_triger":
+					var triger : AreaTriger = AreaTriger.new()
+					node.get_parent().add_child(triger,true)
+					triger.owner = node.owner
+					triger.position = node.position
+					triger.rotation = node.rotation
+					
+					add_collision_shape_3D(triger,node.scale)
+					add_area_visualizer(triger,node.scale,Color.AQUA)
+					
+					node.queue_free()
+					return
+					
+				"rail":
+					
+					if used_rail_nodes.has(node):
+						node.queue_free()
+						return
+					
+					var path : Path3D = Path3D.new()
+					node.get_parent().add_child(path,true)
+					path.owner = node.owner
+					path.curve = Curve3D.new()
+					
+					var chain : Array[Node] = get_rail_chain(node)
+					
+					for n : Node in chain:
+						path.curve.add_point(n.position)
+					
+					if get_next_rail(chain[chain.size()-1]) == chain[0]:
+						path.curve.add_point(chain[0].position)
+					
+					node.queue_free()
+					return
+					
+				"train":
+					pass
+				
+				
 		
 		for child in node.get_children():
 			iterate(child)

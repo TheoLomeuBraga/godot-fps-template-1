@@ -1,5 +1,17 @@
+implement train system on import script
+
 add new train system
 
+add area triger import
+
 remove wepon system
+
+create arms template
+
+create test arms
+
+create bone state transfer
+
+create test wepon 1 and 2
 
 create a new wepon system
