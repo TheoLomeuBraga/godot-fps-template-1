@@ -19,8 +19,9 @@ glow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." index="0" unique_id=655728256]
 environment = SubResource("Environment_g3awk")
 
-[node name="Sun" parent="." index="3" unique_id=423881961]
+[node name="Sun" parent="." index="3" unique_id=1026532363]
 light_energy = 2.0
 
-[node name="MeshInstance3D" parent="PathFollow3D/CharacterBody3D" parent_id_path=PackedInt32Array(2088941324) index="1" unique_id=709661515]
-instance_shader_parameters/albedo = Color(0.9896987, 0.9896987, 0.9896987, 1)
+[node name="Area3D" parent="." index="5" unique_id=734793938]
+targets = Array[NodePath]([NodePath("../train_node")])
+detect_stats_entities = true

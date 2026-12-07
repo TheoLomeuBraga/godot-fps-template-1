@@ -1,6 +1,6 @@
-add new train system
+add sound triger import
 
-add area triger import
+add spawn triger import
 
 remove wepon system
 

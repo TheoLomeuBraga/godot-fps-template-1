@@ -19,6 +19,7 @@ func get_stats_from_node(node:Node3D) -> Stats:
 	return null
 
 func use() -> void:
+	
 	for np : NodePath in targets:
 		get_node(np).triger()
 	
@@ -30,6 +31,8 @@ var bodys_in : Array[Node3D]
 
 func on_body_entered(body:Node3D) -> void:
 	
+	
+	
 	if detect_stats_entities:
 		if not get_stats_from_node(body):
 			return
@@ -40,7 +43,7 @@ func on_body_entered(body:Node3D) -> void:
 	if one_use and used:
 		return
 	
-	if bodys_in.size() == 0:
+	if bodys_in.size() == 0 and triger_on_enter:
 		use()
 	
 	bodys_in.push_back(body)
@@ -59,7 +62,7 @@ func on_body_exit(body:Node3D) -> void:
 	if one_use and used:
 		return
 	
-	if bodys_in.size() == 1:
+	if bodys_in.size() == 1 and triger_on_exit:
 		use()
 	
 	bodys_in.erase(body)
@@ -80,7 +83,5 @@ func _ready() -> void:
 	
 	
 	await get_tree().process_frame
-	if triger_on_enter:
-		body_entered.connect(on_body_entered)
-	if triger_on_exit:
-		body_exited.connect(on_body_exit)
+	body_entered.connect(on_body_entered)
+	body_exited.connect(on_body_exit)

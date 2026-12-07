@@ -203,10 +203,11 @@ func iterate(node:Node):
 					var node_scale : Vector3 = node.scale
 					
 					var train : TrainTriger = TrainTriger.new()
+					train.name = "train_node"
 					node.get_parent().add_child(train,true)
 					train.owner = node.owner
-					train.rotation_mode = PathFollow3D.RotationMode.ROTATION_NONE
-					train.target = node.get_meta("extras")["rail"]["name"].replace(".","_")
+					train.target = node.get_meta("extras")["next"]["name"].replace(".","_")
+					
 					train.speed = node.get_meta("extras")["speed"]
 					
 					node.reparent(train)
