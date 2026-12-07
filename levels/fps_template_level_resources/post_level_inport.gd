@@ -65,7 +65,7 @@ func look_for_node(parent:Node,name:String) -> Node:
 
 
 func get_next_rail(node:Node) -> Node:
-	if node.has_meta("extras") and node.get_meta("extras").has("type") and node.get_meta("extras")["type"] == "rail":
+	if node.has_meta("extras") and node.get_meta("extras").has("type") and node.get_meta("extras")["type"] == "rail" and node.get_meta("extras").has("next"):
 		return look_for_node(tree,node.get_meta("extras")["next"]["name"].replace(".","_"))
 	return null
 
@@ -190,8 +190,9 @@ func iterate(node:Node):
 					for n : Node in chain:
 						path.curve.add_point(n.position)
 					
-					if chain[chain.size()-1].get_meta("extras")["next"]["name"].replace(".","_") == chain[0].name:
+					if chain[chain.size()-1].get_meta("extras").has("next") and chain[chain.size()-1].get_meta("extras")["next"]["name"].replace(".","_") == chain[0].name:
 						path.curve.add_point(chain[0].position)
+					
 					
 					node.queue_free()
 					return
@@ -201,7 +202,7 @@ func iterate(node:Node):
 					var node_scale : Vector3 = node.scale
 					
 					var train : TrainTriger = TrainTriger.new()
-					train.name = "train_node"
+					train.name = node.name + "_train"
 					node.get_parent().add_child(train,true)
 					train.owner = node.owner
 					train.target = node.get_meta("extras")["next"]["name"].replace(".","_")
@@ -233,6 +234,35 @@ func iterate(node:Node):
 					node.queue_free()
 					return
 				
+				"spawn":
+					
+					var st : SpawnTriger = SpawnTriger.new()
+					st.position = node.position
+					st.rotation = node.rotation
+					st.owner = node.owner
+					st.name = node.name
+					node.replace_by(st,true)
+					
+					
+					'''
+					print(st.get_meta("extras"))
+					var parent : Node = st.get_parent()
+					print(parent)
+					
+					parent.remove_child(st)
+					st.name = "SpawnTriger"
+					print(st.name)
+					parent.add_child(node,true)
+					print(st.name)
+					'''
+					
+					
+					
+					for c : Node in st.get_children():
+						print(c.name)
+						iterate(c)
+					
+		
 		
 		for child in node.get_children():
 			iterate(child)

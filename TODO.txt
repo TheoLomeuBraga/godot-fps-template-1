@@ -1,5 +1,3 @@
-add spawn triger import
-
 small side project
 
 remove wepon system

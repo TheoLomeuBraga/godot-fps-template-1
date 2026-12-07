@@ -43,7 +43,7 @@ func _ready() -> void:
 	
 	
 	lenght = path_node.curve.get_baked_length()
-	target_progress = lenght
+	target_progress = 0
 
 func switch_target() -> void:
 	if target_progress > 0:
@@ -64,7 +64,10 @@ func triger() -> void:
 
 func _physics_process(delta: float) -> void:
 	
-	if not on or not path_target:
+	if not path_target:
+		return
+	
+	if not on:
 		return
 	
 	match moded:

@@ -19,12 +19,22 @@ glow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." index="0" unique_id=655728256]
 environment = SubResource("Environment_g3awk")
 
-[node name="Sun" parent="." index="3" unique_id=1782304644]
+[node name="spawn" parent="." index="7" unique_id=2022993249]
+targets = Array[NodePath]([NodePath("../door_train_train")])
+
+[node name="Sun" parent="." index="8" unique_id=1992738417]
 light_energy = 2.0
 
-[node name="Area3D" parent="." index="5" unique_id=37078614]
-targets = Array[NodePath]([NodePath("../train_node")])
+[node name="Area3D" parent="." index="10" unique_id=319317448]
+targets = Array[NodePath]([NodePath("../train_train")])
 detect_stats_entities = true
 
-[node name="AudioStreamPlayer3D" parent="." index="6" unique_id=1191188933]
+[node name="Area3D2" parent="." index="11" unique_id=278771820]
+triger_on_exit = true
+targets = Array[NodePath]([NodePath("../train_001_train")])
+
+[node name="Area3D3" parent="." index="12" unique_id=31996136]
+targets = Array[NodePath]([NodePath("../spawn")])
+
+[node name="AudioStreamPlayer3D" parent="." index="13" unique_id=1167979511]
 max_distance = 20.0
