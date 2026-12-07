@@ -19,9 +19,12 @@ glow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." index="0" unique_id=655728256]
 environment = SubResource("Environment_g3awk")
 
-[node name="Sun" parent="." index="3" unique_id=1026532363]
+[node name="Sun" parent="." index="3" unique_id=1782304644]
 light_energy = 2.0
 
-[node name="Area3D" parent="." index="5" unique_id=734793938]
+[node name="Area3D" parent="." index="5" unique_id=37078614]
 targets = Array[NodePath]([NodePath("../train_node")])
 detect_stats_entities = true
+
+[node name="AudioStreamPlayer3D" parent="." index="6" unique_id=1191188933]
+max_distance = 20.0

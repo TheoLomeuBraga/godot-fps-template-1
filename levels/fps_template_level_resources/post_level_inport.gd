@@ -198,8 +198,6 @@ func iterate(node:Node):
 					
 				"train":
 					
-					
-					
 					var node_scale : Vector3 = node.scale
 					
 					var train : TrainTriger = TrainTriger.new()
@@ -207,6 +205,7 @@ func iterate(node:Node):
 					node.get_parent().add_child(train,true)
 					train.owner = node.owner
 					train.target = node.get_meta("extras")["next"]["name"].replace(".","_")
+					train.position.y = -100
 					
 					train.speed = node.get_meta("extras")["speed"]
 					
@@ -222,7 +221,17 @@ func iterate(node:Node):
 					add_area_visualizer(body,node.scale,Color.WHITE)
 					
 					
+				"audio_source":
+					var audio_source : PlaySound3DTriger = PlaySound3DTriger.new()
+					audio_source.stream = load(node.get_meta("extras")["audio_file"])
+					audio_source.autoplay = node.get_meta("extras")["auto_play"]
+					node.get_parent().add_child(audio_source,true)
+					audio_source.owner = node.owner
+					audio_source.position = node.position
+					audio_source.rotation = node.rotation
 					
+					node.queue_free()
+					return
 				
 		
 		for child in node.get_children():
