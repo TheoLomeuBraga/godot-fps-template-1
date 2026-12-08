@@ -206,7 +206,9 @@ func iterate(node:Node):
 					node.get_parent().add_child(train,true)
 					train.owner = node.owner
 					train.target = node.get_meta("extras")["next"]["name"].replace(".","_")
-					train.position.y = -100
+					
+					train.position = node.position
+					train.rotation = node.rotation
 					
 					train.speed = node.get_meta("extras")["speed"]
 					
@@ -218,9 +220,20 @@ func iterate(node:Node):
 					train.add_child(body,true)
 					body.owner = node.owner
 					
+					var model : Node3D = look_for_node(tree,node.get_meta("extras")["train_model"]["name"].replace(".","_")) 
+					var remote : RemotePathNode = RemotePathNode.new()
+					train.add_child(remote,true)
+					remote.remote_path_node = model
+					remote.update_rotation = false
+					remote.update_scale = false
+					remote.owner = node.owner
+					
+					
 					add_collision_shape_3D(body,node.scale)
 					add_area_visualizer(body,node.scale,Color.WHITE)
 					
+					node.queue_free()
+					return
 					
 				"audio_source":
 					var audio_source : PlaySound3DTriger = PlaySound3DTriger.new()

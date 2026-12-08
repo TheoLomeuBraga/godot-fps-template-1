@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dybdgqsbgah24"]
 
 [ext_resource type="PackedScene" uid="uid://bwkoefr64041q" path="res://levels/test_room_2/test_room_2.glb" id="1_nfga1"]
+[ext_resource type="Texture2D" uid="uid://bu7fh7t3jshhv" path="res://levels/test_room_2/test_room_2_test.png" id="2_g3awk"]
+[ext_resource type="Texture2D" uid="uid://mp2g5nuo043q" path="res://levels/test_room_2/light_map.png" id="3_g3awk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nfga1"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -14,27 +16,117 @@ background_mode = 2
 sky = SubResource("Sky_a5ixa")
 glow_enabled = true
 
+[sub_resource type="Shader" id="Shader_g3awk"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.7.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx, unshaded;
+
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_nearest_mipmap, repeat_enable;
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_nearest_mipmap, repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_nearest_mipmap, repeat_enable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+
+uniform sampler2D texture_detail_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D texture_detail_normal : hint_normal, filter_nearest_mipmap, repeat_enable;
+uniform sampler2D texture_detail_mask : hint_default_white, filter_nearest_mipmap, repeat_enable;
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+void vertex() {
+	UV = UV * uv1_scale.xy + uv1_offset.xy;
+	// Detail UV Layer: UV2
+	UV2 = UV2 * uv2_scale.xy + uv2_offset.xy;
+}
+
+void fragment() {
+	vec2 base_uv = UV;
+	vec2 base_uv2 = UV2;
+
+	vec4 albedo_tex = texture(texture_albedo, base_uv);
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+
+	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
+	METALLIC = metallic_tex * metallic;
+	SPECULAR = specular;
+
+	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
+	ROUGHNESS = roughness_tex * roughness;
+
+	// Detail: Enabled
+	vec4 detail_tex = texture(texture_detail_albedo, base_uv2);
+	vec4 detail_norm_tex = texture(texture_detail_normal, base_uv2);
+	vec4 detail_mask_tex = texture(texture_detail_mask, base_uv);
+
+	// Detail Blend Mode: Multiply
+	vec3 detail = mix(ALBEDO.rgb, ALBEDO.rgb * detail_tex.rgb, detail_tex.a);
+	vec3 detail_norm = mix(NORMAL_MAP, detail_norm_tex.rgb, detail_tex.a);
+	NORMAL_MAP = mix(NORMAL_MAP, detail_norm, detail_mask_tex.r);
+	ALBEDO.rgb = mix(ALBEDO.rgb, detail, detail_mask_tex.r);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2acvb"]
+resource_name = "test"
+render_priority = 0
+shader = SubResource("Shader_g3awk")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("2_g3awk")
+shader_parameter/albedo_texture_size = Vector2i(32, 32)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/texture_detail_albedo = ExtResource("3_g3awk")
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
 [node name="test_room_2" unique_id=1923542543 instance=ExtResource("1_nfga1")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." index="0" unique_id=655728256]
 environment = SubResource("Environment_g3awk")
 
-[node name="spawn" parent="." index="7" unique_id=2022993249]
+[node name="Cube_001" parent="." index="7" unique_id=1434578705]
+surface_material_override/0 = SubResource("ShaderMaterial_2acvb")
+
+[node name="Cube_005" parent="." index="11" unique_id=612756235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.012632, 0.50000286, 11.808602)
+
+[node name="spawn" parent="." index="12" unique_id=140480387]
 targets = Array[NodePath]([NodePath("../door_train_train")])
 
-[node name="Sun" parent="." index="8" unique_id=1992738417]
+[node name="Sun" parent="." index="13" unique_id=1803331644]
 light_energy = 2.0
 
-[node name="Area3D" parent="." index="10" unique_id=319317448]
+[node name="Area3D" parent="." index="15" unique_id=1986022891]
 targets = Array[NodePath]([NodePath("../train_train")])
 detect_stats_entities = true
 
-[node name="Area3D2" parent="." index="11" unique_id=278771820]
+[node name="Area3D2" parent="." index="16" unique_id=716678129]
 triger_on_exit = true
 targets = Array[NodePath]([NodePath("../train_001_train")])
 
-[node name="Area3D3" parent="." index="12" unique_id=31996136]
+[node name="Area3D3" parent="." index="17" unique_id=571485006]
 targets = Array[NodePath]([NodePath("../spawn")])
 
-[node name="AudioStreamPlayer3D" parent="." index="13" unique_id=1167979511]
+[node name="AudioStreamPlayer3D" parent="." index="18" unique_id=510332266]
 max_distance = 20.0
+
+[node name="ramp_train_train" parent="." index="25" unique_id=615277873]
+transform = Transform3D(0.90630776, -0.42261833, 0, 0.42261833, 0.90630776, 0, 0, 0, 1, -17.577185, 0.16411197, 11.758601)
+moded = 1
