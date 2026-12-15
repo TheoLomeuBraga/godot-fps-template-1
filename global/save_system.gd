@@ -5,7 +5,7 @@ signal on_load_game()
 
 var save_name : String = "test"
 
-const clean_game_data : Dictionary = {
+var clean_game_data : Dictionary = {
 	"current_level": SceneManager.first_level,
 	"inventory": {},
 	"ammon": {},
@@ -32,11 +32,15 @@ func thread_screenshot(v:int)->void:
 
 func save_game() -> void:
 	
+	print("save_game")
+	
 	if not game_data.has("unix_time_creation"):
 		game_data["unix_time_creation"] = Time.get_unix_time_from_system()
 	game_data["unix_time_last_save"] = Time.get_unix_time_from_system()
 	
-	game_data["persistence_data"] = PersistenceManager.state_backup.duplicate()
+	#game_data["persistence_data"] = PersistenceManager.state_backup.duplicate()
+	PersistenceManager.save_state()
+	game_data["persistence_data"] = PersistenceManager.state.duplicate()
 	
 	
 	
@@ -78,6 +82,9 @@ func try_load_game(file_name:String,id:int) -> Variant:
 
 
 func load_save(file_name:String) -> Variant:
+	
+	print("load_save: ",file_name)
+	
 	var save : Variant = try_load_game(file_name,0)
 	if not save:
 		save = try_load_game(file_name,1)
@@ -85,9 +92,9 @@ func load_save(file_name:String) -> Variant:
 		save = {}
 	
 	if save:
-		if save.has("persistence_data"):
-			PersistenceManager.state = save["persistence_data"].duplicate()
-			PersistenceManager.state_backup = save["persistence_data"].duplicate()
+	#	if save.has("persistence_data"):
+	#		PersistenceManager.state = save["persistence_data"].duplicate()
+	#		PersistenceManager.state_backup = save["persistence_data"].duplicate()
 		return save
 	
 	return null

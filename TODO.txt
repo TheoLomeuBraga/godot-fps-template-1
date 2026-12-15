@@ -1,4 +1,6 @@
-create 3 test levels
+make game not load all saves evry single time
+
+finish test room 3
 
 remove SceneManager.scenes_visited_history
 

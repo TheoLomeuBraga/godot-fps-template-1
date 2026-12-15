@@ -8,6 +8,8 @@ func on_body_entered(n:Node3D) -> void:
 	if not n is Player:
 		return
 	
+	PersistenceManager.clean()
+	
 	SaveManager.game_data["current_level"] = next_scene
 	SaveManager.save_game()
 	

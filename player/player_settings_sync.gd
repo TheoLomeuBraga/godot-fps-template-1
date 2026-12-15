@@ -19,6 +19,7 @@ func on_settings_change(name:String,value:Variant) -> void:
 			player_movement.sway_multiplyer = value
 
 func _ready() -> void:
+	
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	SettingsManager.on_setting_change.connect(on_settings_change)
 	

@@ -10,18 +10,21 @@ signal on_load_state()
 signal on_clean_state()
 
 func save_state() -> void:
+	print("save_state")
 	on_save_state.emit()
 	state_backup.clear()
 	for n:NodePath in state:
 		state_backup[n] = state[n].duplicate()
 
 func load_state() -> void:
+	print("load_state")
 	state.clear()
 	for n:NodePath in state_backup:
 		state[n] = state_backup[n].duplicate()
 	on_load_state.emit()
 
 func clean():
+	print("clean_state")
 	on_clean_state.emit()
 	state_backup = {}
 	state = {}

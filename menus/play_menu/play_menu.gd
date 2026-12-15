@@ -1,7 +1,11 @@
 extends Control
 
 func continue_() -> void:
-	print(SaveManager.game_data["current_level"])
+	
+	if SaveManager.game_data.has("persistence_data"):
+		PersistenceManager.state = SaveManager.game_data["persistence_data"].duplicate()
+		PersistenceManager.state_backup = SaveManager.game_data["persistence_data"].duplicate()
+	
 	SceneManager.load_map(SaveManager.game_data["current_level"])
 
 func open_level_select() -> void:

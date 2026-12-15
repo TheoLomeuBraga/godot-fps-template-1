@@ -35,6 +35,11 @@ func pause_unpause() -> void:
 
 func load_chekpoint() -> void:
 	get_tree().paused = false
+	
+	if SaveManager.game_data.has("persistence_data"):
+		PersistenceManager.state = SaveManager.game_data["persistence_data"].duplicate()
+		PersistenceManager.state_backup = SaveManager.game_data["persistence_data"].duplicate()
+	
 	SceneManager.reload()
 	PersistenceManager.load_state()
 
