@@ -11,9 +11,11 @@ func load_level() -> void:
 	PersistenceManager.clean()
 	SaveManager.clean()
 	
+	
 	SaveManager.game_data["current_level"] = level_file
 	SceneManager.load_map(level_file)
 	LevelSelectGunGiver.guns = guns.duplicate()
+	
 
 func focus() -> void:
 	$VBoxContainer/Button.grab_focus()

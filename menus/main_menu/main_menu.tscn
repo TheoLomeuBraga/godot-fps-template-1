@@ -7,14 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://c6maixkr7kd8f" path="res://menus/settings/settings_menu.tscn" id="5_oic2i"]
 [ext_resource type="PackedScene" uid="uid://b3wethnl3u8j3" path="res://menus/save_manager_menu/save_manager_menu.tscn" id="7_f7ts8"]
 [ext_resource type="PackedScene" uid="uid://d2wk1121oq6ma" path="res://menus/creditis/creditis.tscn" id="8_81su3"]
+[ext_resource type="PackedScene" uid="uid://vprpgctf3n1j" path="res://menus/play_menu/play_menu.tscn" id="9_8woyc"]
 [ext_resource type="PackedScene" uid="uid://cx3wxlcudrcq1" path="res://menus/level_select/level_select.tscn" id="9_t7kvd"]
-
-[sub_resource type="Environment" id="Environment_er5qh"]
-background_mode = 2
-ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_energy = 0.6
-tonemap_mode = 2
 
 [node name="MainMenu" type="Control" unique_id=1154467597]
 texture_filter = 1
@@ -59,10 +53,10 @@ offset_bottom = 0.099975586
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="continue" type="Button" parent="VBoxContainer" unique_id=1527000639]
+[node name="play" type="Button" parent="VBoxContainer" unique_id=1527000639]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_ml8bw")
-text = "continue"
+text = "play"
 
 [node name="new_game" type="Button" parent="VBoxContainer" unique_id=1528597533]
 layout_mode = 2
@@ -70,11 +64,13 @@ theme_override_fonts/font = ExtResource("4_ml8bw")
 text = "new game"
 
 [node name="load_game" type="Button" parent="VBoxContainer" unique_id=1160650335]
+visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_ml8bw")
 text = "load game"
 
 [node name="level_select" type="Button" parent="VBoxContainer" unique_id=165980223]
+visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_ml8bw")
 text = "level select"
@@ -127,17 +123,6 @@ layout_mode = 1
 visible = false
 layout_mode = 1
 
-[node name="Node3D" type="Node3D" parent="." unique_id=238357987]
+[node name="PlayMenu" parent="." unique_id=1754898906 instance=ExtResource("9_8woyc")]
 visible = false
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Node3D" unique_id=875913750]
-environment = SubResource("Environment_er5qh")
-
-[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=1464157455]
-transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, -1, 0)
-
-[node name="CSGCombiner3D" type="CSGCombiner3D" parent="Node3D" unique_id=2000481125]
-
-[node name="CSGBox3D" type="CSGBox3D" parent="Node3D/CSGCombiner3D" unique_id=1439147678]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -4)
-size = Vector3(2, 4, 2)
+layout_mode = 1

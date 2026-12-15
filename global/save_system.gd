@@ -10,9 +10,11 @@ var game_data : Dictionary = {
 	"inventory": {},
 	"ammon": {},
 	"persistence_data": {},
-	"unlocked_levels": [],
 	"unix_time_creation": null,
 	"unix_time_last_save": null,
+	
+	#TODO: "scenes_visited_history": [],
+	
 }
 
 func get_save_name(file_name:String,id:int) -> String:

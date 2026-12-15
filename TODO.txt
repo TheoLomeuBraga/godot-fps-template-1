@@ -1,4 +1,14 @@
-smal side project
+make save display open play menu
+
+implement playmenu buttons
+
+remove SceneManager.scenes_visited_history
+
+create 3 test levels
+
+implement play menu
+
+#wepons
 
 remove wepon system
 
