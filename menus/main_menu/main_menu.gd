@@ -6,8 +6,10 @@ func new_game() -> void:
 	PersistenceManager.clean()
 	SaveManager.clean()
 	
-	SaveManager.game_data["current_level"] = "res://levels/test_room/test_room.tscn"
-	SceneManager.load_map("res://levels/test_room/test_room.tscn")
+	get_tree().paused = false
+	
+	SceneManager.load_map(SceneManager.first_level)
+	
 
 func open_settings() -> void:
 	$Label.visible = false

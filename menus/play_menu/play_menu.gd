@@ -1,6 +1,7 @@
 extends Control
 
 func continue_() -> void:
+	print(SaveManager.game_data["current_level"])
 	SceneManager.load_map(SaveManager.game_data["current_level"])
 
 func open_level_select() -> void:

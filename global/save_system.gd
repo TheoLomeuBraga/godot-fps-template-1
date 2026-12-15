@@ -5,8 +5,8 @@ signal on_load_game()
 
 var save_name : String = "test"
 
-var game_data : Dictionary = {
-	"current_level": "res://levels/test_room/test_room.tscn",
+const clean_game_data : Dictionary = {
+	"current_level": SceneManager.first_level,
 	"inventory": {},
 	"ammon": {},
 	"persistence_data": {},
@@ -16,6 +16,8 @@ var game_data : Dictionary = {
 	#TODO: "scenes_visited_history": [],
 	
 }
+
+var game_data : Dictionary = clean_game_data.duplicate()
 
 func get_save_name(file_name:String,id:int) -> String:
 	return "user://saves/" + file_name + ".save" + str(id)
@@ -106,7 +108,7 @@ func erase_game(_save_name:String=save_name) -> void:
 	DirAccess.remove_absolute(get_save_name(save_name,1))
 
 func clean():
-	game_data = {}
+	game_data = clean_game_data.duplicate()
 
 func register(name:String,dictionary:Dictionary) -> void:
 	game_data[name] = dictionary

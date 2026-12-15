@@ -1,8 +1,8 @@
-update main menu new game
+create 3 test levels
 
 remove SceneManager.scenes_visited_history
 
-create 3 test levels
+update level select to test levels
 
 implement play menu
 

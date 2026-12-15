@@ -1,5 +1,7 @@
 extends Node
 
+const first_level : String = "res://levels/test_room/test_room.tscn"
+
 var scenes_visited_history : Array[String]
 const scene_history_file_path : String = "user://scenes_visited_history/scenes_visited_history.data"
 

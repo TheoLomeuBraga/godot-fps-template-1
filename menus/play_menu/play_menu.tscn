@@ -61,7 +61,7 @@ grow_vertical = 2
 [node name="continue" type="Button" parent="VBoxContainer" unique_id=1527000639]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_qwq4v")
-text = "continue"
+text = "start"
 
 [node name="level_select" type="Button" parent="VBoxContainer" unique_id=165980223]
 layout_mode = 2
