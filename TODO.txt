@@ -1,6 +1,6 @@
-make save display open play menu
-
 implement playmenu buttons
+
+update main menu new game
 
 remove SceneManager.scenes_visited_history
 
