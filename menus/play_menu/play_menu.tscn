@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://vprpgctf3n1j"]
 
 [ext_resource type="Theme" uid="uid://i5imjmvu0okg" path="res://menus/visual_assets/settings_theme.tres" id="1_3b0c2"]
+[ext_resource type="Script" uid="uid://dcxulgescs6t" path="res://menus/play_menu/play_menu.gd" id="2_rdnbm"]
 [ext_resource type="FontFile" uid="uid://dibdffhvfs4xp" path="res://fonts/Big Bangs Italic.ttf" id="3_p2u11"]
 [ext_resource type="FontFile" uid="uid://diqsycbodxyvh" path="res://fonts/Beyond The Stars.ttf" id="4_qwq4v"]
 [ext_resource type="PackedScene" uid="uid://c6maixkr7kd8f" path="res://menus/settings/settings_menu.tscn" id="5_brdx1"]
-[ext_resource type="PackedScene" uid="uid://b3wethnl3u8j3" path="res://menus/save_manager_menu/save_manager_menu.tscn" id="6_ju2gp"]
 [ext_resource type="PackedScene" uid="uid://d2wk1121oq6ma" path="res://menus/creditis/creditis.tscn" id="7_up5mr"]
 [ext_resource type="PackedScene" uid="uid://cx3wxlcudrcq1" path="res://menus/level_select/level_select.tscn" id="8_ro617"]
 
@@ -24,6 +24,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_3b0c2")
+script = ExtResource("2_rdnbm")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=461550356]
 layout_mode = 1
@@ -77,6 +78,11 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("4_qwq4v")
 text = "main menu"
 
+[node name="quit_game" type="Button" parent="VBoxContainer" unique_id=1153738496]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_qwq4v")
+text = "quit game"
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=193087075]
 visible = false
 layout_mode = 1
@@ -88,19 +94,6 @@ grow_vertical = 2
 color = Color(0.9254902, 0.5647059, 0, 1)
 
 [node name="SettingsMenu" parent="ColorRect" unique_id=1210625486 instance=ExtResource("5_brdx1")]
-layout_mode = 1
-
-[node name="ColorRect2" type="ColorRect" parent="." unique_id=976277609]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.27132577, 0.095799096, 0.6621804, 1)
-
-[node name="SaveManagerMenu" parent="ColorRect2" unique_id=151196667 instance=ExtResource("6_ju2gp")]
 layout_mode = 1
 
 [node name="Creditis" parent="." unique_id=280251813 instance=ExtResource("7_up5mr")]

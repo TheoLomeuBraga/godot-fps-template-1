@@ -6,7 +6,7 @@ signal on_load_game()
 var save_name : String = "test"
 
 var game_data : Dictionary = {
-	"current_level": "",
+	"current_level": "res://levels/test_room/test_room.tscn",
 	"inventory": {},
 	"ammon": {},
 	"persistence_data": {},
