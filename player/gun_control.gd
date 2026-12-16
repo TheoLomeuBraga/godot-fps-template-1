@@ -512,6 +512,8 @@ func process_shot(delta: float) -> void:
 	
 	#charge shot sfx
 	
+	
+	
 	match player_model.gun.charge_state:
 		0:
 			charge_audio_player.stop()
@@ -521,6 +523,8 @@ func process_shot(delta: float) -> void:
 			if not charge_audio_player.playing:
 				charge_audio_player.play()
 		2:
+			if not current_gun.charge_shot_info:
+				return
 			if charge_audio_player.stream != current_gun.charge_shot_info.charged_sound:
 				charge_audio_player.stream = current_gun.charge_shot_info.charged_sound
 			if not charge_audio_player.playing:

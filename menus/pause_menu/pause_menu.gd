@@ -54,8 +54,6 @@ func _ready() -> void:
 	$Panel/VBoxContainer/load_chekpoint.pressed.connect(load_chekpoint)
 	$Panel/VBoxContainer/settings.pressed.connect($SettingsMenu.focus)
 	
-	$Panel/VBoxContainer/load_save.pressed.connect(func():$SaveManagerMenu.visible=true)
-	$Panel/VBoxContainer/load_save.pressed.connect($SaveManagerMenu.reprocess_saves)
 	$SaveManagerMenu.on_close.connect(func():$SaveManagerMenu.visible=false)
 	$SaveManagerMenu.on_close.connect(focus)
 	

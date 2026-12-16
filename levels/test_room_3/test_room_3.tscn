@@ -1,5 +1,27 @@
 [gd_scene format=3 uid="uid://dwqcle2dl4eci"]
 
 [ext_resource type="PackedScene" uid="uid://bxrq0v1mhn7vc" path="res://levels/test_room_3/test_room_3.glb" id="1_uqufb"]
+[ext_resource type="LightmapGIData" uid="uid://drg4bkl275kjq" path="res://levels/test_room_3/test_room_3.lmbake" id="2_40b6x"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_40b6x"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ulh5h"]
+sky_material = SubResource("ProceduralSkyMaterial_40b6x")
+
+[sub_resource type="Environment" id="Environment_l8d4j"]
+background_mode = 2
+sky = SubResource("Sky_ulh5h")
+glow_enabled = true
 
 [node name="test_room_3" unique_id=39963064 instance=ExtResource("1_uqufb")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." index="0" unique_id=1760878485]
+environment = SubResource("Environment_l8d4j")
+
+[node name="Cube_001" parent="Cube" parent_id_path=PackedInt32Array(1667365152) index="0" unique_id=221338001]
+visible = false
+
+[node name="LightmapGI" type="LightmapGI" parent="Cube" parent_id_path=PackedInt32Array(1667365152) index="3" unique_id=1125692176]
+light_data = ExtResource("2_40b6x")

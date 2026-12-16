@@ -1,7 +1,3 @@
-make game not load all saves evry single time
-
-finish test room 3
-
 remove SceneManager.scenes_visited_history
 
 update level select to test levels

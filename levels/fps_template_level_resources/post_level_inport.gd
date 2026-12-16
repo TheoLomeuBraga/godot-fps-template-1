@@ -10,6 +10,7 @@ func _post_import(scene:Node):
 func light_ajust(node:Node) -> void:
 	if node is Light3D:
 		var l : Light3D = node
+		l.light_bake_mode = Light3D.BAKE_STATIC
 		l.light_energy = min(16.0,l.light_energy)
 		l.layers = 1 ^ (1<<1)
 
