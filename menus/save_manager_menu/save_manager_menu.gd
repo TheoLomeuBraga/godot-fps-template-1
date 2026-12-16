@@ -9,10 +9,7 @@ var save_delete_confirmation_scene : PackedScene = load("res://menus/save_manage
 func load_game(save:String) -> void:
 	get_tree().paused = false
 	SaveManager.load_game(save)
-	#SceneManager.load_map(SaveManager.game_data["current_level"])
-	#print(SaveManager.game_data["persistence_data"])
 	SceneManager.load_map("res://menus/play_menu/play_menu.tscn")
-	#print(SaveManager.game_data["persistence_data"])
 
 var confirm_save_deletion : bool = false
 

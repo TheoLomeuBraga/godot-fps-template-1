@@ -1,8 +1,4 @@
-remove SceneManager.scenes_visited_history
-
-update level select to test levels
-
-implement play menu
+make enter level save game
 
 #wepons
 

@@ -12,8 +12,7 @@ var clean_game_data : Dictionary = {
 	"persistence_data": {},
 	"unix_time_creation": null,
 	"unix_time_last_save": null,
-	
-	#TODO: "scenes_visited_history": [],
+	"scenes_visited_history": [],
 	
 }
 
