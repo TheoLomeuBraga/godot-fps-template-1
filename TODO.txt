@@ -1,5 +1,3 @@
-add template walk sounds
-
 create arms template
 
 create test arms

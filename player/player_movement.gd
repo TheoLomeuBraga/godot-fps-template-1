@@ -1,4 +1,4 @@
-extends Node
+extends Node3D
 class_name PlayerMovement
 
 @onready var body : CharacterBody3D = $".."
@@ -161,6 +161,7 @@ func _ready() -> void:
 	if grapple_raycast:
 		grapple_raycast.add_exception(body)
 	
+	on_jump.connect($jump.play)
 	
 
 @export_group("rigdbody_collision")
@@ -212,6 +213,18 @@ func sway_camera_process(delta: float) -> void:
 	sway_progress *= sway_multiplyer / 32.0
 	camera.rotation.z = move_toward(camera.rotation.z,sway_progress*sway_multiplyer,0.5*delta)
 
+
+var time_next_step : float = .0
+func step_sound_process(delta: float) -> void:
+	
+	if not body.is_on_floor():
+		$steps.volume_linear = .0
+		return
+	
+	var input_dir : Vector3 = body.basis * Vector3(Input.get_axis("left","right"),0.0,Input.get_axis("foward","back"))
+	$steps.volume_linear = move_toward($steps.volume_linear,input_dir.length(),delta*5.0) 
+	$steps.volume_linear/=4
+
 func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("jump"):
@@ -220,12 +233,16 @@ func _physics_process(delta: float) -> void:
 	if body.is_on_floor():
 		floor_recently = forgiveness_time
 	
+	step_sound_process(delta)
+	
 	camera_process(delta)
 	state.call(delta)
 	body.move_and_slide()
 	process_rigdbody_collision(delta)
 	
 	sway_camera_process(delta)
+	
+	
 	
 	jump_recently -= delta
 	floor_recently -= delta
