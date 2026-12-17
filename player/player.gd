@@ -3,9 +3,7 @@ class_name Player
 
 static var player : Player = null
 
-@onready var gun_control : GunControl = $Camera3D/GunControl
 @onready var movement : PlayerMovement = $PlayerMovement
-@onready var model : PlayerModel = $Camera3D/PlayerModel
 @onready var wepon_layer : PlayerWeponLayer = $wepon_layer
 @onready var stats : Stats = $Stats
 @onready var vignette : VignetteEffect = $Vignette

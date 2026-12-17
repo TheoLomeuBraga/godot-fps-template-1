@@ -1,10 +1,10 @@
 extends CenterContainer
 class_name WeaponWheel
 
+'''
 @onready var subviewport : SubViewport = $SubViewportContainer/SubViewport
 @onready var cursor : Sprite2D = $SubViewportContainer/SubViewport/cursor
 @onready var select_frame : Sprite2D = $SubViewportContainer/SubViewport/select_frame
-@export var gun_control : GunControl
 @export var player_movement : PlayerMovement
 
 @onready var stats : Stats = $"../Stats"
@@ -86,6 +86,8 @@ func place_node_rot(rot:float,gun:GunInfo) -> void:
 var weapon_count : int = 8
 
 var curent_selected_wepon : GunInfo
+
+
 
 func reset() -> void:
 	
@@ -213,4 +215,5 @@ func _process(delta: float) -> void:
 	
 	
 	find_selected_wepon()
-	
+
+'''

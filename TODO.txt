@@ -1,4 +1,4 @@
-remove wepon system
+add template walk sounds
 
 create arms template
 

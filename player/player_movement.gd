@@ -11,11 +11,12 @@ var floor_recently : float = 0.0
 @export_group("geral")
 @export var camera : Camera3D
 
-@export var model : PlayerModel
-
 @export var forgiveness_time : float = 0.2
 
 @export_group("jump")
+
+signal on_jump()
+
 @export var jump_power : float = 8.0
 @export var jump_foward_impulse : float = 2.0
 
@@ -26,6 +27,8 @@ func try_jump(input_dir:Vector3=Vector3.ZERO) -> void:
 		
 		floor_recently = 0.0
 		jump_recently = 0.0
+		
+		on_jump.emit()
 
 @export_group("grapple state")
 
@@ -41,7 +44,7 @@ var grapple_place : Vector3
 
 @export var noclip_speed:float = 10.0
 
-var block_camera_rotetion : bool = true
+var block_camera_rotetion : bool = false
 
 func launch_grapple() -> void:
 	if grapple_raycast.is_colliding() and grapple_raycast.get_collision_point().distance_to(body.global_position) < grapple_range:
@@ -155,11 +158,10 @@ func camera_process(delta : float) -> void:
 
 
 func _ready() -> void:
-	model.set_gun(null)
 	if grapple_raycast:
 		grapple_raycast.add_exception(body)
 	
-	block_camera_rotetion = true
+	
 
 @export_group("rigdbody_collision")
 @export var rigdbody_collision_power : float = 5.0
