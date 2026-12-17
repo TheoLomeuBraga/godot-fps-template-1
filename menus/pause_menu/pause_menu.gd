@@ -67,7 +67,7 @@ func _ready() -> void:
 	
 	$Panel/VBoxContainer/quit_game.pressed.connect(get_tree().quit)
 	
-	$"../Stats".dead.connect(func():pausable=false)
+	$"../../Stats".dead.connect(func():pausable=false)
 
 
 

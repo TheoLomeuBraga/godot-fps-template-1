@@ -56,6 +56,8 @@ func save_game() -> void:
 	save.store_var(game_data,true)
 	save.close()
 	
+	await get_tree().create_timer(.5).timeout
+	
 	thread_screenshot_mutex.lock()
 	
 	thread_screenshot_string = save_name

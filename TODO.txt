@@ -1,7 +1,3 @@
-fadein on level start
-
-#wepons
-
 remove wepon system
 
 create arms template

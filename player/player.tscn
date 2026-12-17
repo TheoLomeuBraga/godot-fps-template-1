@@ -36,6 +36,7 @@
 [ext_resource type="Script" uid="uid://dvup0i08imxoq" path="res://player/gun_viewport_manager.gd" id="32_5ejfk"]
 [ext_resource type="PackedScene" uid="uid://be0qprkejsf2x" path="res://menus/debug_menu/debug_menu.tscn" id="35_q28gw"]
 [ext_resource type="Script" uid="uid://3ctjue081uod" path="res://player/clock.gd" id="36_ge24q"]
+[ext_resource type="Script" uid="uid://btsh8smss3nru" path="res://player/fade_in_on_level_start.gd" id="37_pnw6m"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kqu6x"]
 
@@ -243,7 +244,21 @@ visible = false
 gun_control = NodePath("../Camera3D/GunControl")
 player_movement = NodePath("../PlayerMovement")
 
-[node name="PauseMenu" parent="." unique_id=242854174 instance=ExtResource("7_boad6")]
+[node name="fadein_layer" type="CanvasLayer" parent="." unique_id=1258561795]
+visible = false
+script = ExtResource("37_pnw6m")
+
+[node name="ColorRect" type="ColorRect" parent="fadein_layer" unique_id=105823172]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="pause_layer" type="CanvasLayer" parent="." unique_id=1749804084]
+
+[node name="PauseMenu" parent="pause_layer" unique_id=242854174 instance=ExtResource("7_boad6")]
 visible = false
 
 [node name="GameOver" parent="." unique_id=462071331 instance=ExtResource("24_7pqkx")]
