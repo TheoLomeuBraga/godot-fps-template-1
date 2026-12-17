@@ -19,6 +19,8 @@ func on_body_entered(n:Node3D) -> void:
 	
 	SceneManager.load_map(next_scene)
 	
+	
+	
 
 func _ready() -> void:
 	

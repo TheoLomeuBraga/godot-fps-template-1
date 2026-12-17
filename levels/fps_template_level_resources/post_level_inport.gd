@@ -258,19 +258,6 @@ func iterate(node:Node):
 					node.replace_by(st,true)
 					
 					
-					'''
-					print(st.get_meta("extras"))
-					var parent : Node = st.get_parent()
-					print(parent)
-					
-					parent.remove_child(st)
-					st.name = "SpawnTriger"
-					print(st.name)
-					parent.add_child(node,true)
-					print(st.name)
-					'''
-					
-					
 					
 					for c : Node in st.get_children():
 						print(c.name)

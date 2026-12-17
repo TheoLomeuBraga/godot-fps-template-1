@@ -24,6 +24,7 @@ func get_save_name(file_name:String,id:int) -> String:
 var thread_screenshot_mutex:Mutex=Mutex.new()
 var thread_screenshot_string:String
 var thread_screenshot_image:Image
+
 func thread_screenshot(v:int)->void:
 	thread_screenshot_mutex.lock()
 	thread_screenshot_image.save_webp("user://saves/" + thread_screenshot_string +".webp",true,.2)
@@ -37,7 +38,7 @@ func save_game() -> void:
 		game_data["unix_time_creation"] = Time.get_unix_time_from_system()
 	game_data["unix_time_last_save"] = Time.get_unix_time_from_system()
 	
-	#game_data["persistence_data"] = PersistenceManager.state_backup.duplicate()
+	
 	PersistenceManager.save_state()
 	game_data["persistence_data"] = PersistenceManager.state.duplicate()
 	
@@ -81,8 +82,6 @@ func try_load_game(file_name:String,id:int) -> Variant:
 
 
 func load_save(file_name:String) -> Variant:
-	
-	print("load_save: ",file_name)
 	
 	var save : Variant = try_load_game(file_name,0)
 	if not save:

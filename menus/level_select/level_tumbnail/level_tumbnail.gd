@@ -7,10 +7,6 @@ extends HBoxContainer
 
 func load_level() -> void:
 	
-	SaveManager.save_name = SaveManager.get_avaliable_save_name()
-	PersistenceManager.clean()
-	SaveManager.clean()
-	
 	
 	SaveManager.game_data["current_level"] = level_file
 	SceneManager.load_map(level_file)

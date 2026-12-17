@@ -30,6 +30,11 @@ func _ready() -> void:
 	player = self
 	stats.damaged.connect(damage_vignette)
 	PersistenceManager.save_state()
+	
+	
+	await get_tree().process_frame
+	SaveManager.save_game()
+	
 
 
 func _exit_tree() -> void:

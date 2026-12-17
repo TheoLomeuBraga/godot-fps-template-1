@@ -9,11 +9,6 @@ func upload() -> void:
 
 func _ready() -> void:
 	
-	print(PersistenceManager.state)
-	print(get_path())
-	print("ABCD: ",PersistenceManager.state.has(self.get_path()))
-	#print(PersistenceManager.state[get_path()])
-	
 	if not PersistenceManager.has(self):
 		
 		PersistenceManager.register(self,sync_data)

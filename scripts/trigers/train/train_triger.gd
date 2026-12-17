@@ -53,8 +53,6 @@ func switch_target() -> void:
 
 func triger() -> void:
 	
-	#print("A")
-	
 	if moded == MovementMode.LINEAR:
 		switch_target()
 	else:

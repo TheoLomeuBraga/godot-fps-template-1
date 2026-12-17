@@ -17,7 +17,6 @@ func load_map(map_name:String) -> void:
 	if not SaveManager.game_data["scenes_visited_history"].has(map_name):
 		SaveManager.game_data["scenes_visited_history"].push_back(map_name)
 	
-	
 	$Control/TextureRect.texture = load_image
 	
 	if loading:
@@ -43,10 +42,16 @@ func load_map(map_name:String) -> void:
 			loaded_map = ResourceLoader.load_threaded_get(map_name).instantiate()
 			add_child(loaded_map)
 			loading = false
-			loaded.emit()
 			$Control.visible = false
+			loaded.emit()
 			
 			break
+	
+	
+	
+	if map_name == first_level:
+		await get_tree().process_frame
+		SaveManager.save_game()
 	
 
 

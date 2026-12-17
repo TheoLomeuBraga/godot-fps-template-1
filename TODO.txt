@@ -1,4 +1,4 @@
-make enter level save game
+fadein on level start
 
 #wepons
 
