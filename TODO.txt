@@ -1,6 +1,4 @@
-create arms template
-
-make test animation for arms
+add skeleton copy modfyer
 
 create test arms
 
