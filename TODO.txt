@@ -1,5 +1,7 @@
 create arms template
 
+make test animation for arms
+
 create test arms
 
 create bone state transfer

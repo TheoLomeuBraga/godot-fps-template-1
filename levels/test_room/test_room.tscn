@@ -24,6 +24,9 @@ environment = SubResource("Environment_ghtbd")
 [node name="Cube" parent="." index="1" unique_id=1264298596]
 visible = false
 
+[node name="Cube-col" parent="." index="2" unique_id=1300919696]
+cast_shadow = 2
+
 [node name="Point" parent="." index="3" unique_id=1808243400]
 light_bake_mode = 1
 omni_range = 10.0
@@ -36,4 +39,5 @@ light_bake_mode = 1
 surface_material_override/0 = ExtResource("4_boldu")
 
 [node name="LightmapGI" type="LightmapGI" parent="." index="14" unique_id=2033164607]
+quality = 0
 light_data = ExtResource("3_5v3tb")
