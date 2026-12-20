@@ -4,7 +4,7 @@ class_name GlobalEnums
 enum InputDeviceTypes {KEYBOARD_MOUSE,CONTROLLER}
 
 enum AmmonType {NONE,PISTOL,RIFLE,SHOTGUN,ENERGY,EXPLOSIVE}
-const wepons_icons : Dictionary[GlobalEnums.AmmonType,String] = {
+const weapons_icons : Dictionary[GlobalEnums.AmmonType,String] = {
 	GlobalEnums.AmmonType.NONE: "res://icons/consumables/none.png",
 	GlobalEnums.AmmonType.PISTOL: "res://icons/consumables/bullet.png",
 	GlobalEnums.AmmonType.RIFLE: "res://icons/consumables/rifle.png",

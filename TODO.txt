@@ -1,6 +1,4 @@
-change wepons for weapons
-
-create test wepon 1 and 2
+create test weapon 1 and 2
 
 create a new wepon system
 
