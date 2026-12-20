@@ -1,9 +1,7 @@
-add skeleton copy modfyer
-
-create test arms
-
-create bone state transfer
-
 create test wepon 1 and 2
 
 create a new wepon system
+
+create wepon change system
+
+make dlc system for demos

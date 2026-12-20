@@ -10,7 +10,6 @@
 [ext_resource type="Script" uid="uid://dpd01jqjejiah" path="res://player/health_save_ajust.gd" id="15_ge24q"]
 [ext_resource type="PackedScene" uid="uid://dorjo8ltyx0xu" path="res://player/feedback/damage_feedback.tscn" id="18_65viv"]
 [ext_resource type="Script" uid="uid://brp5cu6cliq7y" path="res://player/key_card_inventory.gd" id="18_b8hi5"]
-[ext_resource type="PackedScene" uid="uid://bgj5iinfg2d3o" path="res://player/wepon_wheel/wepon_wheel.tscn" id="19_c35mf"]
 [ext_resource type="PackedScene" uid="uid://dlnyg5l63jrh3" path="res://player/vignette/vignette.tscn" id="20_bjvpn"]
 [ext_resource type="Script" uid="uid://culmdi2hkb2q7" path="res://player/stair_ajust.gd" id="21_x7c3f"]
 [ext_resource type="Script" uid="uid://b1scge6qir6b0" path="res://player/checkpoint_indicator.gd" id="23_b8hi5"]
@@ -128,9 +127,6 @@ script = ExtResource("23_b8hi5")
 [node name="DamageFeedback" parent="." unique_id=2126208292 node_paths=PackedStringArray("stats") instance=ExtResource("18_65viv")]
 visible = false
 stats = NodePath("../Stats")
-
-[node name="WeponWheel" parent="." unique_id=819414874 instance=ExtResource("19_c35mf")]
-visible = false
 
 [node name="fadein_layer" type="CanvasLayer" parent="." unique_id=1258561795]
 visible = false

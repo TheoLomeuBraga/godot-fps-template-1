@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://dtp77vrfs8bal"]
 
+[ext_resource type="Script" uid="uid://bshsrfpovou2j" path="res://scripts/skeleton/skeleton_transform_copy.gd" id="1_oykck"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rwyq0"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -981,6 +983,27 @@ layers = 2
 mesh = SubResource("ArrayMesh_lof4u")
 skin = SubResource("Skin_tple3")
 skeleton = NodePath("..")
+
+[node name="SkeletonCopy" type="SkeletonModifier3D" parent="template_arms/arms/Skeleton3D" unique_id=1970278658 node_paths=PackedStringArray("target")]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+rotation_edit_mode = 0
+rotation_order = 2
+top_level = false
+visible = true
+visibility_parent = NodePath("")
+active = true
+influence = 1.0
+script = ExtResource("1_oykck")
+target = NodePath("../../../../template_arms2/arms/Skeleton3D")
+metadata/_custom_type_script = "uid://bshsrfpovou2j"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="template_arms" unique_id=1697001419]
 libraries/ = SubResource("AnimationLibrary_eff4n")
