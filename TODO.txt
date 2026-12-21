@@ -1,9 +1,9 @@
-recreate template arms
+create test smg
 
-create test weapon 1 and 2
+implement test pistol
 
-create a new wepon system
+implement test smg
 
-create wepon change system
+create wepon swap system
 
 make dlc system for demos
