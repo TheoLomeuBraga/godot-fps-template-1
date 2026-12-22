@@ -1,4 +1,4 @@
-create test smg
+add proper arm skin system
 
 implement test pistol
 
