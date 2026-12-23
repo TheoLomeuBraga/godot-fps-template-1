@@ -32,6 +32,7 @@ SettingsManager="*uid://svve2g47lpb6"
 SaveManager="*uid://diqb0gu534v10"
 EndMissionScreen="*uid://cbaglgsyf415n"
 LevelSelectGunGiver="*uid://5netctnufllg"
+ArmsSkinsManager="*uid://c3m8530md3unw"
 
 [display]
 

@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bprv4pb1hwdb4"
-path="res://.godot/imported/test_arms.glb-38aa78deaaf256532bc37cd822a161d2.scn"
+path="res://.godot/imported/test_arms.glb-c2e0c6e39ab2c3e369c27077806d92b3.scn"
 
 [deps]
 
-source_file="res://player/model/arms/test_arms/test_arms.glb"
-dest_files=["res://.godot/imported/test_arms.glb-38aa78deaaf256532bc37cd822a161d2.scn"]
+source_file="res://player/model/arms/template/test_arms/test_arms.glb"
+dest_files=["res://.godot/imported/test_arms.glb-c2e0c6e39ab2c3e369c27077806d92b3.scn"]
 
 [params]
 

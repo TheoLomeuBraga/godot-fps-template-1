@@ -1,4 +1,6 @@
-add proper arm skin system
+improve arm deformation
+
+system to set render flags for arms
 
 implement test pistol
 
@@ -6,4 +8,6 @@ implement test smg
 
 create wepon swap system
 
-make dlc system for demos
+remove hit sounds
+
+add sounds to stats changes
