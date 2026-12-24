@@ -1,0 +1,18 @@
+extends SubViewportContainer
+class_name  WeaponManager
+
+@export_flags_3d_render var render_layer : int = 1 << 1
+
+func set_render_layer(node:Node) -> void:
+	if node is GeometryInstance3D:
+		var gi : GeometryInstance3D = node
+		gi.layers = render_layer
+	if node is Camera3D:
+		var c : Camera3D = node
+		c.cull_mask = render_layer
+	
+	for c : Node in node.get_children():
+		set_render_layer(c)
+
+func _ready() -> void:
+	set_render_layer(self)

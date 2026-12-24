@@ -1,5 +1,3 @@
-system to set render flags for arms
-
 implement test pistol
 
 implement test smg

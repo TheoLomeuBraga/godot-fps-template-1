@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://u7trxdlheisb" path="res://scripts/stats.gd" id="6_g6k8r"]
 [ext_resource type="PackedScene" uid="uid://wkjhrg6pd3om" path="res://menus/pause_menu/pause_menu.tscn" id="7_boad6"]
 [ext_resource type="Script" uid="uid://bfyobwpw3ksw6" path="res://player/interaction_manager.gd" id="9_8t03j"]
+[ext_resource type="Script" uid="uid://cnah5w2qk024a" path="res://player/weapon_manager.gd" id="11_bjvpn"]
+[ext_resource type="PackedScene" uid="uid://lbtpcv4f3yge" path="res://player/model/weapons/template_pistol/template_pistol.tscn" id="11_x7c3f"]
 [ext_resource type="Script" uid="uid://dpd01jqjejiah" path="res://player/health_save_ajust.gd" id="15_ge24q"]
 [ext_resource type="PackedScene" uid="uid://dorjo8ltyx0xu" path="res://player/feedback/damage_feedback.tscn" id="18_65viv"]
 [ext_resource type="Script" uid="uid://brp5cu6cliq7y" path="res://player/key_card_inventory.gd" id="18_b8hi5"]
@@ -115,6 +117,26 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.5)
 cast_shadow = 0
 mesh = SubResource("CylinderMesh_qjkh3")
+
+[node name="weapon_manager" type="SubViewportContainer" parent="." unique_id=816256220]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+script = ExtResource("11_bjvpn")
+
+[node name="SubViewport" type="SubViewport" parent="weapon_manager" unique_id=1256335730]
+transparent_bg = true
+handle_input_locally = false
+scaling_3d_mode = 5
+canvas_item_default_texture_filter = 0
+size = Vector2i(600, 400)
+render_target_update_mode = 4
+
+[node name="template_pistol" parent="weapon_manager/SubViewport" unique_id=192364274 instance=ExtResource("11_x7c3f")]
 
 [node name="Vignette" parent="." unique_id=697527882 instance=ExtResource("20_bjvpn")]
 vignette_color = Color(0, 0, 0, 0)
