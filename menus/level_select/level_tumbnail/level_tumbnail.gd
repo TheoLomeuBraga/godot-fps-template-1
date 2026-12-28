@@ -3,14 +3,12 @@ extends HBoxContainer
 @export var texture : Texture
 @export var level_name : String
 @export_file_path("*.tscn") var level_file : String
-@export var guns : Array[GunInfo]
 
 func load_level() -> void:
 	
 	
 	SaveManager.game_data["current_level"] = level_file
 	SceneManager.load_map(level_file)
-	LevelSelectGunGiver.guns = guns.duplicate()
 	
 
 func focus() -> void:
@@ -31,8 +29,6 @@ func get_button() -> Button:
 func _ready() -> void:
 	
 	$VBoxContainer/Button.focus_entered.connect(enshure_visible)
-	
-	
 	
 	if not SaveManager.game_data.has("scenes_visited_history"):
 		return

@@ -1,9 +1,15 @@
+add new projectyle/raycast system
+
+add hit fx to projectiles
+
+add turret to test projectiles
+
 implement test pistol
 
 implement test smg
 
 create wepon swap system
 
-remove hit sounds
+add screen size options
 
 add sounds to stats changes

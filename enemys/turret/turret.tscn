@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://t0utuf730sc8"]
+
+[ext_resource type="Script" uid="uid://co2fqooxt72uf" path="res://enemys/turret/turret.gd" id="1_q4vjg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q4vjg"]
+albedo_color = Color(0.44309184, 0.44309184, 0.4430918, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qrklb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qm4bi"]
+albedo_color = Color(0.32776377, 0.32776377, 0.32776377, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qrklb"]
+bottom_radius = 0.25
+height = 0.2
+radial_segments = 5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q4vjg"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_q4vjg"]
+radius = 0.2
+height = 0.4
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xekfo"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 0, 0, 1)
+grow = true
+grow_amount = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4tnc8"]
+next_pass = SubResource("StandardMaterial3D_xekfo")
+shading_mode = 0
+
+[sub_resource type="Curve" id="Curve_plegp"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Turret" type="Node3D" unique_id=1810376380]
+script = ExtResource("1_q4vjg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=490225680]
+material_override = SubResource("StandardMaterial3D_q4vjg")
+mesh = SubResource("BoxMesh_qrklb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1404657986]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0.5805282)
+material_override = SubResource("StandardMaterial3D_qm4bi")
+mesh = SubResource("CylinderMesh_qrklb")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1707395499]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=350178060]
+shape = SubResource("BoxShape3D_q4vjg")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1559550724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1651386335]
+visible = false
+mesh = SubResource("SphereMesh_q4vjg")
+surface_material_override/0 = SubResource("StandardMaterial3D_4tnc8")
+
+[node name="Trail3D" type="Trail3D" parent="MeshInstance3D3" unique_id=327564531]
+custom_aabb = AABB(-0.3, -0.3, -0.3, 0.6, 0.6, 0.6)
+width_curve = SubResource("Curve_plegp")
+color = Color(1, 0, 0, 1)
+min_section_length = 1.0

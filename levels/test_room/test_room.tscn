@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://d1jfnhc0j7sf3" path="res://levels/test_room/test_room.glb" id="1_ut33f"]
 [ext_resource type="LightmapGIData" uid="uid://c6cq34u37rjfj" path="res://levels/test_room/test_room.lmbake" id="3_5v3tb"]
+[ext_resource type="PackedScene" uid="uid://t0utuf730sc8" path="res://enemys/turret/turret.tscn" id="4_5nbqm"]
 [ext_resource type="Material" uid="uid://b87v34og4x40v" path="res://levels/fps_template_level_resources/debug/material/debug_area.tres" id="4_boldu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_boldu"]
@@ -41,3 +42,7 @@ surface_material_override/0 = ExtResource("4_boldu")
 [node name="LightmapGI" type="LightmapGI" parent="." index="14" unique_id=2033164607]
 quality = 0
 light_data = ExtResource("3_5v3tb")
+
+[node name="Turret" parent="." index="15" unique_id=1810376380 instance=ExtResource("4_5nbqm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 29, 1, 9)
+damage = 1

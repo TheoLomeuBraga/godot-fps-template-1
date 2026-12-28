@@ -35,42 +35,15 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_jerg0")
 
-[node name="ColorRect2" type="Panel" parent="Panel" unique_id=234639510]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.028
-anchor_top = 0.215
-anchor_right = 0.36200002
-anchor_bottom = 0.76000005
-offset_left = 0.19999886
-offset_right = -0.2000122
-offset_bottom = -3.0517578e-05
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ScrollContainer" type="ScrollContainer" parent="Panel/ColorRect2" unique_id=313384066]
-layout_mode = 0
-offset_right = 200.0
-offset_bottom = 218.0
-follow_focus = true
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel/ColorRect2/ScrollContainer" unique_id=1390722592]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Button" type="Button" parent="Panel/ColorRect2/ScrollContainer/VBoxContainer" unique_id=1293084677]
-layout_mode = 2
-text = "chapter 1"
-
 [node name="ColorRect3" type="Panel" parent="Panel" unique_id=162944491]
 clip_children = 2
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.37300003
+anchor_left = 0.028
 anchor_top = 0.215
 anchor_right = 0.97200006
 anchor_bottom = 0.76000005
-offset_left = 0.19998169
+offset_left = 0.19999886
 offset_right = -0.2000122
 offset_bottom = -3.0517578e-05
 grow_horizontal = 2
