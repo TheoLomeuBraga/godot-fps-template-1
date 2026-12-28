@@ -15,21 +15,38 @@ func _ready() -> void:
 	projectile_model.get_parent().remove_child(projectile_model)
 	projectile_model.visible = true
 
+
+
 func shot() -> void:
-	var projectile : ShapecastProjectile = ShapecastProjectile.new()
-	get_parent().add_child(projectile)
-	projectile.damage = damage
-	projectile.damage_type = damage_type
-	projectile.faction = faction
-	projectile.speed = speed
-	projectile.max_distance = max_distance
-	projectile.penetrations = penetrations
-	projectile.add_exception($StaticBody3D)
 	
-	projectile.add_child(projectile_model.duplicate())
-	projectile.global_transform = muzle.global_transform
-	projectile.shape = SphereShape3D.new()
-	projectile.shape.radius = .25
+	if speed > .0:
+		var projectile : ShapeCastProjectile = ShapeCastProjectile.new()
+		get_parent().add_child(projectile)
+		projectile.damage = damage
+		projectile.damage_type = damage_type
+		projectile.faction = faction
+		projectile.speed = speed
+		projectile.max_distance = max_distance
+		projectile.penetrations = penetrations
+		projectile.add_exception($StaticBody3D)
+		
+		projectile.add_child(projectile_model.duplicate())
+		projectile.global_transform = muzle.global_transform
+		projectile.shape = SphereShape3D.new()
+		projectile.shape.radius = .25
+	else:
+		var projectile : RayCastProjectile = RayCastProjectile.new()
+		get_parent().add_child(projectile)
+		projectile.damage = damage
+		projectile.damage_type = damage_type
+		projectile.faction = faction
+		projectile.speed = speed
+		projectile.max_distance = max_distance
+		projectile.penetrations = penetrations
+		projectile.add_exception($StaticBody3D)
+		
+		projectile.add_child(projectile_model.duplicate())
+		projectile.global_transform = muzle.global_transform
 	
 	
 	

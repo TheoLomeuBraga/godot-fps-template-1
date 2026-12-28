@@ -1,8 +1,4 @@
-add new projectyle/raycast system
-
 add hit fx to projectiles
-
-add turret to test projectiles
 
 implement test pistol
 

@@ -1,5 +1,5 @@
 extends ShapeCast3D
-class_name ShapecastProjectile
+class_name ShapeCastProjectile
 
 @export var damage : int = 1
 @export var damage_type : GlobalEnums.DamageTypes = GlobalEnums.DamageTypes.NORMAL
@@ -29,9 +29,10 @@ func _physics_process(delta: float) -> void:
 		if not get_collider(i) is Node:
 			return
 		
-		var stats : Stats = get_stats(get_collider(i))
+		var target : CollisionObject3D = get_collider(i)
+		
+		var stats : Stats = get_stats(target)
 		if stats:
-			var target : CollisionObject3D = get_collider(i)
 			var shape_id : int = get_collider_shape(i)
 			var owner_id : int = target.shape_find_owner(shape_id)
 			var col_shape : CollisionShape3D = target.shape_owner_get_owner(owner_id)
@@ -40,7 +41,7 @@ func _physics_process(delta: float) -> void:
 			
 			if penetrations > 0:
 				penetrations-=1
-				add_exception(get_collider(i))
+				add_exception(target)
 			else:
 				queue_free()
 				return
