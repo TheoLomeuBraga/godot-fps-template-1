@@ -24,6 +24,7 @@ var master_volume : float = 0.0 :
 		var idx : int = AudioServer.get_bus_index("Master")
 		return AudioServer.get_bus_volume_linear(idx)
 
+
 func gameover() -> void:
 	
 	if visible:

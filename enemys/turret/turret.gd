@@ -4,7 +4,7 @@ extends Node3D
 @onready var muzle : Node3D = $Marker3D
 
 
-@export var damage : int = 0
+@export var damage : int = 10
 @export var damage_type : GlobalEnums.DamageTypes = GlobalEnums.DamageTypes.NORMAL
 @export var faction : GlobalEnums.Faction = GlobalEnums.Faction.NONE
 @export var speed : float = 1.0

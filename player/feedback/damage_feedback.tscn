@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://un754g7gswuv" path="res://player/feedback/damage_feedback.gd" id="1_7ajis"]
 [ext_resource type="Texture2D" uid="uid://bjhtq6n4yvoi7" path="res://player/feedback/hit_direction.png" id="2_2osay"]
+[ext_resource type="AudioStream" uid="uid://y7benc34y746" path="res://particles/hit_particle/hit.wav" id="3_2mrsg"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2osay"]
+random_pitch = 1.7817973
+streams_count = 1
+stream_0/stream = ExtResource("3_2mrsg")
 
 [node name="DamageFeedback" type="CenterContainer" unique_id=2126208292]
 texture_filter = 1
@@ -31,3 +37,7 @@ position = Vector2(150, 150)
 position = Vector2(0, -50)
 scale = Vector2(2, 0.5)
 texture = ExtResource("2_2osay")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2007586058]
+stream = SubResource("AudioStreamRandomizer_2osay")
+pitch_scale = 2.0

@@ -1,7 +1,7 @@
 extends ShapeCast3D
 class_name ShapeCastProjectile
 
-@export var damage : int = 1
+@export var damage : int = 10
 @export var damage_type : GlobalEnums.DamageTypes = GlobalEnums.DamageTypes.NORMAL
 @export var is_explosion : bool = false
 
@@ -21,6 +21,15 @@ func get_stats(obj:Object) -> Stats:
 			return c
 	return null
 
+func _hit_wall() -> void:
+	queue_free()
+
+func _hit_target(stats:Stats,col_shape:CollisionShape3D) -> void:
+	
+	if stats.faction != faction:
+		stats.damage(damage,global_position,damage_type,col_shape)
+		
+
 func _physics_process(delta: float) -> void:
 	global_position += global_basis.z * speed * delta
 	
@@ -37,7 +46,9 @@ func _physics_process(delta: float) -> void:
 			var owner_id : int = target.shape_find_owner(shape_id)
 			var col_shape : CollisionShape3D = target.shape_owner_get_owner(owner_id)
 			
-			stats.damage(damage,damage_type,col_shape,is_explosion)
+			_hit_target(stats,col_shape)
+			
+			
 			
 			if penetrations > 0:
 				penetrations-=1
@@ -47,8 +58,7 @@ func _physics_process(delta: float) -> void:
 				return
 			
 		else:
-			print(get_collider(i).get_parent().name)
-			queue_free()
+			_hit_wall()
 			return
 	
 	max_distance -= speed * delta

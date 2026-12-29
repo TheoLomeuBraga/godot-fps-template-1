@@ -58,6 +58,7 @@ func load_map(map_name:String) -> void:
 const main_scene_file : String = "res://main.tscn"
 
 func go_to_main_menu() -> void:
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"),SettingsManager.settings["audio_volume"] / 100.0)
 	get_tree().paused = false
 	SceneManager.load_map("res://menus/main_menu/main_menu.tscn")
 	PersistenceManager.clean()

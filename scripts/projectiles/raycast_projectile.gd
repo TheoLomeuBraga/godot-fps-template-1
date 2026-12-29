@@ -1,7 +1,7 @@
 extends RayCast3D
 class_name RayCastProjectile
 
-@export var damage : int = 1
+@export var damage : int = 10
 @export var damage_type : GlobalEnums.DamageTypes = GlobalEnums.DamageTypes.NORMAL
 @export var is_explosion : bool = false
 
@@ -21,6 +21,14 @@ func get_stats(obj:Object) -> Stats:
 func _ready() -> void:
 	target_position = Vector3(.0,.0,1.0) * max_distance
 
+func _hit_wall() -> void:
+	queue_free()
+
+func _hit_target(stats:Stats,col_shape:CollisionShape3D) -> void:
+	if stats.faction != faction:
+		stats.damage(damage,global_position,damage_type,col_shape)
+		stats.last_damage_origen = global_position
+
 func _physics_process(delta: float) -> void:
 	
 	
@@ -36,7 +44,7 @@ func _physics_process(delta: float) -> void:
 		var owner_id : int = target.shape_find_owner(shape_id)
 		var col_shape : CollisionShape3D = target.shape_owner_get_owner(owner_id)
 		
-		stats.damage(damage,damage_type,col_shape,is_explosion)
+		_hit_target(stats,col_shape)
 			
 		if penetrations > 0:
 			penetrations-=1
@@ -46,10 +54,7 @@ func _physics_process(delta: float) -> void:
 			return
 			
 	else:
-		print(get_collider().get_parent().name)
-		print(target_position)
-		print(global_position)
-		queue_free()
+		_hit_wall()
 		return
 	
 	max_distance -= speed * delta

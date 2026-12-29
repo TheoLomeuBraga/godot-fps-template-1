@@ -18,7 +18,7 @@ func on_damage(damage:int) -> void:
 	markers[mark] = markers_life_time
 	markers_pos[mark] = stats.last_damage_origen
 	
-	
+	$AudioStreamPlayer.play()
 	
 
 func _ready() -> void:

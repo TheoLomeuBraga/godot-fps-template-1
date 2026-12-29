@@ -146,9 +146,10 @@ vignette_color = Color(0, 0, 0, 0)
 [node name="checkpoint_indicator" type="Node" parent="." unique_id=1966268061]
 script = ExtResource("23_b8hi5")
 
-[node name="DamageFeedback" parent="." unique_id=2126208292 node_paths=PackedStringArray("stats") instance=ExtResource("18_65viv")]
-visible = false
-stats = NodePath("../Stats")
+[node name="damage_feedback_layer" type="CanvasLayer" parent="." unique_id=241696109]
+
+[node name="DamageFeedback" parent="damage_feedback_layer" unique_id=2126208292 node_paths=PackedStringArray("stats") instance=ExtResource("18_65viv")]
+stats = NodePath("../../Stats")
 
 [node name="fadein_layer" type="CanvasLayer" parent="." unique_id=1258561795]
 visible = false
