@@ -12,7 +12,7 @@ var body : CharacterBody3D
 var markers : Dictionary[Node2D,float]
 var markers_pos : Dictionary[Node2D,Vector3]
 
-func on_damage(damage:int) -> void:
+func on_damage() -> void:
 	var mark : Node2D = marker.duplicate()
 	svp.add_child(mark)
 	markers[mark] = markers_life_time

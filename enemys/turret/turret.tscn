@@ -34,10 +34,6 @@ grow_amount = 0.1
 next_pass = SubResource("StandardMaterial3D_xekfo")
 shading_mode = 0
 
-[sub_resource type="Curve" id="Curve_plegp"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 2
-
 [node name="Turret" type="Node3D" unique_id=1810376380]
 script = ExtResource("1_q4vjg")
 
@@ -59,12 +55,5 @@ shape = SubResource("BoxShape3D_q4vjg")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1651386335]
-visible = false
 mesh = SubResource("SphereMesh_q4vjg")
 surface_material_override/0 = SubResource("StandardMaterial3D_4tnc8")
-
-[node name="Trail3D" type="Trail3D" parent="MeshInstance3D3" unique_id=327564531]
-custom_aabb = AABB(-0.3, -0.3, -0.3, 0.6, 0.6, 0.6)
-width_curve = SubResource("Curve_plegp")
-color = Color(1, 0, 0, 1)
-min_section_length = 1.0

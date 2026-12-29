@@ -7,7 +7,7 @@ var player_hit_particle : PackedScene = preload("res://particles/hit_particle/pl
 
 
 signal healed(int)
-signal damaged(int)
+signal damaged()
 signal overkill(int)
 signal dead()
 
@@ -24,13 +24,20 @@ var vfx : ApplyDamageVfx
 
 @export var knock_back_multiplier : float = 1.0
 
-var last_damage_origen : Vector3
+
 
 @export var full_heal_on_ready : bool = false
 
 @export_category("syncronization")
 var sync_data : Dictionary
 @export var sync_stats : bool = true
+
+
+#last damage data
+var last_damage_amount : int
+var last_damage_origen : Vector3
+var last_damage_type : GlobalEnums.DamageTypes
+var last_damage_area : CollisionShape3D
 
 func _ready() -> void:
 	
@@ -90,7 +97,10 @@ func damage(amount:int,origen : Vector3,damage_type:GlobalEnums.DamageTypes=Glob
 	if _damage <= 0:
 		return
 	
+	last_damage_amount = amount
 	last_damage_origen = origen
+	last_damage_type = damage_type
+	last_damage_area = area
 	
 	if (health - _damage) <= 0:
 		
@@ -122,7 +132,7 @@ func damage(amount:int,origen : Vector3,damage_type:GlobalEnums.DamageTypes=Glob
 		
 		vfx.play_hit_fx(damage_color)
 	
-	damaged.emit(_damage)
+	damaged.emit()
 
 func instakill() -> void:
 	

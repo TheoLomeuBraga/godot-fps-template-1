@@ -18,6 +18,7 @@ offset_left = 150.0
 offset_right = -150.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_7ajis")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1828621154]

@@ -125,6 +125,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 stretch = true
 script = ExtResource("11_bjvpn")
 
@@ -142,6 +143,7 @@ render_target_update_mode = 4
 vignette_color = Color(0, 0, 0, 0)
 
 [node name="Hint" parent="." unique_id=1916195400 instance=ExtResource("27_q28gw")]
+mouse_filter = 2
 
 [node name="checkpoint_indicator" type="Node" parent="." unique_id=1966268061]
 script = ExtResource("23_b8hi5")
@@ -161,6 +163,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="pause_layer" type="CanvasLayer" parent="." unique_id=1749804084]
@@ -168,10 +171,14 @@ color = Color(0, 0, 0, 1)
 [node name="PauseMenu" parent="pause_layer" unique_id=242854174 instance=ExtResource("7_boad6")]
 visible = false
 
-[node name="GameOver" parent="." unique_id=462071331 instance=ExtResource("24_7pqkx")]
+[node name="gameover_layer" type="CanvasLayer" parent="." unique_id=1953666986]
+
+[node name="GameOver" parent="gameover_layer" unique_id=462071331 instance=ExtResource("24_7pqkx")]
 visible = false
 
-[node name="DebugMenu" parent="." unique_id=455788738 instance=ExtResource("35_q28gw")]
+[node name="debug_layer" type="CanvasLayer" parent="." unique_id=925575136]
+
+[node name="DebugMenu" parent="debug_layer" unique_id=455788738 instance=ExtResource("35_q28gw")]
 visible = false
 
 [node name="stair_ajust" type="Node3D" parent="." unique_id=1886815830]
@@ -201,4 +208,4 @@ script = ExtResource("36_ge24q")
 
 [connection signal="timeout" from="PlayerMovement/steps/Timer" to="PlayerMovement/steps" method="play"]
 [connection signal="dead" from="Stats" to="PlayerMovement" method="die"]
-[connection signal="dead" from="Stats" to="GameOver" method="gameover"]
+[connection signal="dead" from="Stats" to="gameover_layer/GameOver" method="gameover"]

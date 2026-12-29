@@ -13,9 +13,9 @@ static var player : Player = null
 signal damage_enemy
 signal kill_enemy
 
-func damage_vignette(damage:int) -> void:
+func damage_vignette() -> void:
 	
-	var effect_multplyer : float = clamp(remap(damage,5,20,0.0,2.0),0.25,2.0)
+	var effect_multplyer : float = clamp(remap(stats.last_damage_amount,5,20,0.0,2.0),0.25,2.0)
 	
 	vignette.vignette_color = Color.RED
 	vignette.outer_radius = 1.5-(effect_multplyer/3.0)
