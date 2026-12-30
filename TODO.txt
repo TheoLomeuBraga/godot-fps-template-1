@@ -2,13 +2,13 @@ implement test pistol
 
 	ray effect
 
-	reload
-
 	hud
 
 add minimal player health hud
 
 add gameover sfx
+
+add inventory ammon system
 
 implement test smg
 
@@ -16,4 +16,4 @@ create wepon swap system
 
 add screen size options
 
-add sounds to stats changes
+add ladder climb system

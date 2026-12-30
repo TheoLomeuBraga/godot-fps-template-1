@@ -4,6 +4,7 @@
 [ext_resource type="LightmapGIData" uid="uid://c6cq34u37rjfj" path="res://levels/test_room/test_room.lmbake" id="3_5v3tb"]
 [ext_resource type="PackedScene" uid="uid://t0utuf730sc8" path="res://enemys/turret/turret.tscn" id="4_5nbqm"]
 [ext_resource type="Material" uid="uid://b87v34og4x40v" path="res://levels/fps_template_level_resources/debug/material/debug_area.tres" id="4_boldu"]
+[ext_resource type="PackedScene" uid="uid://bm6p8wr7dadkh" path="res://enemys/test_dumy/test_dumy.tscn" id="5_5nbqm"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_boldu"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -16,6 +17,18 @@ sky_material = SubResource("ProceduralSkyMaterial_boldu")
 background_mode = 2
 sky = SubResource("Sky_5nbqm")
 glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_ghtbd"]
+size = Vector3(3, 3, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bjvpn"]
+transparency = 3
+alpha_hash_scale = 1.0
+alpha_antialiasing_mode = 0
+albedo_color = Color(0, 0, 0, 0.3764706)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_eov7g"]
+data = PackedVector3Array(-1.5, 1.5, 1, 1.5, 1.5, 1, -1.5, -1.5, 1, 1.5, 1.5, 1, 1.5, -1.5, 1, -1.5, -1.5, 1, 1.5, 1.5, -1, -1.5, 1.5, -1, 1.5, -1.5, -1, -1.5, 1.5, -1, -1.5, -1.5, -1, 1.5, -1.5, -1, 1.5, 1.5, 1, 1.5, 1.5, -1, 1.5, -1.5, 1, 1.5, 1.5, -1, 1.5, -1.5, -1, 1.5, -1.5, 1, -1.5, 1.5, -1, -1.5, 1.5, 1, -1.5, -1.5, -1, -1.5, 1.5, 1, -1.5, -1.5, 1, -1.5, -1.5, -1, 1.5, 1.5, 1, -1.5, 1.5, 1, 1.5, 1.5, -1, -1.5, 1.5, 1, -1.5, 1.5, -1, 1.5, 1.5, -1, -1.5, -1.5, 1, 1.5, -1.5, 1, -1.5, -1.5, -1, 1.5, -1.5, 1, 1.5, -1.5, -1, -1.5, -1.5, -1)
 
 [node name="test_room" unique_id=1724585875 instance=ExtResource("1_ut33f")]
 
@@ -47,3 +60,17 @@ light_data = ExtResource("3_5v3tb")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 29, 1, 9)
 damage = 25
 speed = -1.0
+
+[node name="TestDumy4" parent="." index="16" unique_id=1462727494 instance=ExtResource("5_5nbqm")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 21.167362, 1, -5.6734548)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="17" unique_id=1614155685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 1, -5.5)
+mesh = SubResource("BoxMesh_ghtbd")
+surface_material_override/0 = SubResource("StandardMaterial3D_bjvpn")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" index="0" unique_id=2061320708]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" index="0" unique_id=1830854721]
+shape = SubResource("ConcavePolygonShape3D_eov7g")
