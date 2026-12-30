@@ -9,6 +9,7 @@ static var player : Player = null
 @onready var vignette : VignetteEffect = $Vignette
 @onready var keys : KeyCardInventory = $KeyCardInventory
 @onready var hint : Hint = $Hint
+@onready var camera : Camera3D = $Camera3D
 
 signal damage_enemy
 signal kill_enemy

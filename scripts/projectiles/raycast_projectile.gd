@@ -66,6 +66,5 @@ func _physics_process(delta: float) -> void:
 		_hit_wall()
 		return
 	
-	max_distance -= speed * delta
-	if max_distance <= 0:
+	if not get_collider():
 		queue_free()

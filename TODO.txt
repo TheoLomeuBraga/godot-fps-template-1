@@ -1,5 +1,13 @@
 implement test pistol
 
+	ray effect
+
+	reload
+
+	hud
+
+add minimal player health hud
+
 add gameover sfx
 
 implement test smg
