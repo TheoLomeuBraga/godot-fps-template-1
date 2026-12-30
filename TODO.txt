@@ -1,5 +1,3 @@
-improve Weapon class
-
 add hit fx to projectiles
 
 implement test pistol

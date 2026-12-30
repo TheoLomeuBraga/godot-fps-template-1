@@ -8,23 +8,20 @@ extends Weapon
 func play_idle(name:String) -> void:
 	animation_player.play("idle")
 
-func on_visibility_change(on:bool) -> void:
-	if not on:
-		return
+func _unstore_gun() -> void:
+	super()
 	animation_player.play("get_gun")
 	animation_player.animation_finished.connect(play_idle)
 
 
-func _ready() -> void:
-	on_visibility_change(visible)
-	visibility_changed.connect(on_visibility_change)
+
+
 
 
 var cool_down : float = .0
 var shot_pressed_recently : float = .0
 
-func _physics_process(delta: float) -> void:
-	
+func _hand_state(delta: float) -> void:
 	if not visible:
 		return
 	

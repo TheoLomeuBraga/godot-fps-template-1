@@ -33,6 +33,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	SaveManager.save_game()
 	
+	
 
 
 func _exit_tree() -> void:

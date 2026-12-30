@@ -16,3 +16,6 @@ func set_render_layer(node:Node) -> void:
 
 func _ready() -> void:
 	set_render_layer(self)
+	for c : Node in $SubViewport.get_children():
+		if c is Weapon:
+			c._unstore_gun()
