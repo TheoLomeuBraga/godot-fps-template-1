@@ -46,13 +46,16 @@ func shot() -> void:
 		
 		ammon -= 1
 		
-	else:
+	
+	if not ammon:
 		reload()
 
 func _hand_state(delta: float) -> void:
 	
 	if not visible:
 		return
+	
+	$ammon_count.text = str(ammon)
 	
 	if Input.is_action_just_pressed("shot"):
 		shot_pressed_recently = .1

@@ -2,8 +2,6 @@ implement test pistol
 
 	ray effect
 
-	hud
-
 add minimal player health hud
 
 add gameover sfx
