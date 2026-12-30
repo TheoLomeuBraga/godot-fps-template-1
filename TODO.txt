@@ -1,10 +1,6 @@
-implement test pistol
+fix gameover volume fade out
 
-	ray effect
-
-add minimal player health hud
-
-add gameover sfx
+add screen size options
 
 add inventory ammon system
 
@@ -12,6 +8,6 @@ implement test smg
 
 create wepon swap system
 
-add screen size options
+add gameover sfx
 
 add ladder climb system

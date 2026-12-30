@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://cnah5w2qk024a" path="res://player/weapon_manager.gd" id="11_bjvpn"]
 [ext_resource type="PackedScene" uid="uid://lbtpcv4f3yge" path="res://player/model/weapons/template_pistol/template_pistol.tscn" id="11_x7c3f"]
 [ext_resource type="Script" uid="uid://dpd01jqjejiah" path="res://player/health_save_ajust.gd" id="15_ge24q"]
+[ext_resource type="Script" uid="uid://d0rn1k6b703dx" path="res://player/health_text_display.gd" id="16_s7qer"]
 [ext_resource type="PackedScene" uid="uid://dorjo8ltyx0xu" path="res://player/feedback/damage_feedback.tscn" id="18_65viv"]
 [ext_resource type="Script" uid="uid://brp5cu6cliq7y" path="res://player/key_card_inventory.gd" id="18_b8hi5"]
 [ext_resource type="PackedScene" uid="uid://dlnyg5l63jrh3" path="res://player/vignette/vignette.tscn" id="20_bjvpn"]
@@ -148,6 +149,24 @@ mouse_filter = 2
 
 [node name="checkpoint_indicator" type="Node" parent="." unique_id=1966268061]
 script = ExtResource("23_b8hi5")
+
+[node name="hud_layer" type="CanvasLayer" parent="." unique_id=1020483306]
+
+[node name="health_text_display" type="Label" parent="hud_layer" unique_id=892000024]
+texture_filter = 1
+anchors_preset = -1
+anchor_left = 0.013
+anchor_top = 0.845
+anchor_right = 0.21700001
+anchor_bottom = 0.97
+offset_left = 0.19999981
+offset_right = -0.2000122
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("16_s7qer")
 
 [node name="damage_feedback_layer" type="CanvasLayer" parent="." unique_id=241696109]
 
