@@ -26,9 +26,6 @@ albedo_texture = ExtResource("1_2pv0q")
 texture_filter = 0
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_cumbm"]
 material = SubResource("StandardMaterial3D_wnubv")

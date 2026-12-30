@@ -11,6 +11,8 @@ class_name RayCastProjectile
 
 @export var penetrations : int = 0
 
+@export var fx_scene : PackedScene = load("res://particles/hit_particle/hit_particle.tscn")
+
 func get_stats(obj:Object) -> Stats:
 	var n : Node = obj
 	for c:Node in n.get_children():
@@ -45,7 +47,14 @@ func _physics_process(delta: float) -> void:
 		var col_shape : CollisionShape3D = target.shape_owner_get_owner(owner_id)
 		
 		_hit_target(stats,col_shape)
-			
+		
+		if not target is Player:
+			var fx_particle : GPUParticles3D = fx_scene.instantiate()
+			get_parent().add_child(fx_particle)
+			fx_particle.global_position = get_collision_point()
+			fx_particle.emitting = true
+		
+		
 		if penetrations > 0:
 			penetrations-=1
 			add_exception(target)

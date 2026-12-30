@@ -22,6 +22,7 @@ var cool_down : float = .0
 var shot_pressed_recently : float = .0
 
 func _hand_state(delta: float) -> void:
+	
 	if not visible:
 		return
 	
@@ -36,3 +37,8 @@ func _hand_state(delta: float) -> void:
 	
 	cool_down -= delta
 	shot_pressed_recently -= delta
+
+func _process(delta: float) -> void:
+	visible = on_hands
+	super(delta)
+	

@@ -1,6 +1,6 @@
-add hit fx to projectiles
-
 implement test pistol
+
+add gameover sfx
 
 implement test smg
 
