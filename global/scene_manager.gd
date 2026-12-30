@@ -2,9 +2,6 @@ extends Node
 
 const first_level : String = "res://levels/test_room/test_room.tscn"
 
-
-		
-
 @export var load_image : Texture
 
 var loaded_map : Node

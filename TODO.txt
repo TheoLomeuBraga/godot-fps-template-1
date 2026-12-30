@@ -1,5 +1,3 @@
-fix gameover volume fade out
-
 add screen size options
 
 add inventory ammon system

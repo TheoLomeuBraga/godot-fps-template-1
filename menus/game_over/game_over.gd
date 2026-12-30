@@ -16,7 +16,8 @@ func _input(event: InputEvent) -> void:
 	else:
 		Input.mouse_mode = Input.MouseMode.MOUSE_MODE_CAPTURED
 
-var master_volume : float = 0.0 :
+
+var master_volume : float = 1.0 :
 	set(value):
 		var idx : int = AudioServer.get_bus_index("Master")
 		AudioServer.set_bus_volume_linear(idx,value)
@@ -44,8 +45,9 @@ func _process(delta: float) -> void:
 	gameover_vfx_progress += delta / 2.0
 	sm.set_shader_parameter("gameover_progres",gameover_vfx_progress)
 	
+	
 	if visible:
-		master_volume = move_toward(master_volume,0.0,delta/2.0)
+		master_volume = move_toward(master_volume,0.0,(delta / 2.0) * (SettingsManager.settings["audio_volume"]/100.0))
 
 func respawn() -> void:
 	SceneManager.reload()
