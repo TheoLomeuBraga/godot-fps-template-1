@@ -17,7 +17,6 @@
 [ext_resource type="Script" uid="uid://culmdi2hkb2q7" path="res://player/stair_ajust.gd" id="21_x7c3f"]
 [ext_resource type="Script" uid="uid://b1scge6qir6b0" path="res://player/checkpoint_indicator.gd" id="23_b8hi5"]
 [ext_resource type="PackedScene" uid="uid://dkoy4ochougw" path="res://menus/game_over/game_over.tscn" id="24_7pqkx"]
-[ext_resource type="AudioStream" uid="uid://hh1qkfxdwwl3" path="res://sfx/charged_shot-loop.wav" id="24_g4c7l"]
 [ext_resource type="Script" uid="uid://c2u3ml5220gl8" path="res://scripts/persistence_syncronizers/transform_sync.gd" id="25_knn7v"]
 [ext_resource type="PackedScene" uid="uid://s8a5gxxvg64q" path="res://menus/hint/hint.tscn" id="27_q28gw"]
 [ext_resource type="Script" uid="uid://bg6qpmgiv5ory" path="res://player/player_settings_sync.gd" id="27_uw77l"]
@@ -226,11 +225,6 @@ text = "10000"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("36_ge24q")
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1056508569]
-stream = ExtResource("24_g4c7l")
-autoplay = true
-bus = &"SFX"
 
 [connection signal="timeout" from="PlayerMovement/steps/Timer" to="PlayerMovement/steps" method="play"]
 [connection signal="dead" from="Stats" to="PlayerMovement" method="die"]
