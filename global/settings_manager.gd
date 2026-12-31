@@ -1,5 +1,31 @@
 extends Node
 
+var screen_size_options : Array[String] = [
+	"320x240",
+	"640x480",
+	"800x600",
+	"1024x768",
+	
+	"1920x1080",
+	"2560x1440",
+	
+	"2048x1080",
+	"4096x2160",
+]
+
+var ui_scale_for_resolution : Array[float] = [
+	0.5,
+	1.0,
+	1.25,
+	1.5,
+	
+	2.0,
+	2.5,
+	
+	3.0,
+	4.0,
+]
+
 signal on_binds_change() 
 signal on_setting_change(String,Variant)
 
@@ -19,6 +45,8 @@ const base_settings : Dictionary = {
 	"video_gun_fov": 90,
 	"video_full_screen": false,
 	"video_camera_sway": 1.0,
+	"video_screen_size" : 0,
+	"video_stretch_viewport" : true,
 	
 	"audio_volume": 80,
 	"audio_volume_sfx": 100,

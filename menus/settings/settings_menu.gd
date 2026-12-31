@@ -124,6 +124,12 @@ func change_type(new_type : SettingsTypes) -> void:
 			option = create_option()
 			option.setup_as_slider(tr("camera sway"),"video_camera_sway",1.0,0.0,1.0,0.1)
 			
+			option = create_option()
+			option.setup_as_enum(tr("screen size"),"video_screen_size",0,SettingsManager.screen_size_options)
+			
+			option = create_option()
+			option.setup_as_check_box(tr("stretch viewport"),"video_stretch_viewport",true)
+			
 			
 			set_close_func(change_type.bind(SettingsTypes.MENU))
 			set_reset_func(SettingsManager.reset_settings.bind("video"))
