@@ -1,11 +1,15 @@
 add bullet holes
 
-add inventory ammon system
+add weapons put down animation
 
 implement test smg
+
+add inventory ammon system
 
 create wepon swap system
 
 add gameover sfx
 
 add ladder climb system
+
+optimize stats material animation

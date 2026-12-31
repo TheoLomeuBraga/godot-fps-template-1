@@ -17,9 +17,9 @@ func set_render_layer(node:Node) -> void:
 func on_setting_change(name:String,value:Variant) -> void:
 	if name == "3D_scale":
 		if value == 0:
-			$SubViewport.scaling_3d_scale = 400.0 / float($SubViewport.size.x)
+			$SubViewport.scaling_3d_scale = (400.0 / float($SubViewport.size.y) ) *.5
 		else:
-			$SubViewport.scaling_3d_scale = (float(DisplayServer.screen_get_size().x) / float($SubViewport.size.x)) * (value * .25)
+			$SubViewport.scaling_3d_scale = (float(DisplayServer.screen_get_size().y) / float($SubViewport.size.y)) * (value * .25 * .5)
 		
 
 func _ready() -> void:
