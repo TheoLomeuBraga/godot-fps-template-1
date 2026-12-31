@@ -17,6 +17,12 @@ background_mode = 2
 sky = SubResource("Sky_a5ixa")
 glow_enabled = true
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v6v8h"]
+resource_name = "test"
+albedo_texture = ExtResource("2_g3awk")
+texture_filter = 4
+metadata/_gltf_primary_texture_coord = 0
+
 [sub_resource type="Shader" id="Shader_g3awk"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.7.stable's StandardMaterial3D.
 
@@ -102,11 +108,14 @@ shader_parameter/uv2_offset = Vector3(0, 0, 0)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." index="0" unique_id=655728256]
 environment = SubResource("Environment_g3awk")
 
-[node name="Sun" parent="Cube-col_001" parent_id_path=PackedInt32Array(1294781350) index="0" unique_id=577360017]
+[node name="Cube-col_001" parent="." index="5" unique_id=1294781350]
+surface_material_override/0 = SubResource("StandardMaterial3D_v6v8h")
+
+[node name="Sun" parent="Cube-col_001" index="0" unique_id=577360017]
 light_energy = 2.0
 light_bake_mode = 1
 
-[node name="LightmapGI" type="LightmapGI" parent="Cube-col_001" parent_id_path=PackedInt32Array(1294781350) index="1" unique_id=149004564]
+[node name="LightmapGI" type="LightmapGI" parent="Cube-col_001" index="1" unique_id=149004564]
 quality = 0
 bounces = 1
 directional = true

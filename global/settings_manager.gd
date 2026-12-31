@@ -18,6 +18,7 @@ const base_settings : Dictionary = {
 	"video_fov": 90,
 	"video_gun_fov": 90,
 	"video_full_screen": false,
+	"3D_scale": 0,
 	"video_camera_sway": 1.0,
 	
 	"audio_volume": 80,

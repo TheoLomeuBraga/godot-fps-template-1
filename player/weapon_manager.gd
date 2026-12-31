@@ -14,7 +14,18 @@ func set_render_layer(node:Node) -> void:
 	for c : Node in node.get_children():
 		set_render_layer(c)
 
+func on_setting_change(name:String,value:Variant) -> void:
+	if name == "3D_scale":
+		if value == 0:
+			$SubViewport.scaling_3d_scale = 300.0 / float(DisplayServer.screen_get_size().x)
+		else:
+			$SubViewport.scaling_3d_scale = value * .25
+		
+
 func _ready() -> void:
+	on_setting_change("3D_scale",SettingsManager.settings["3D_scale"])
+	SettingsManager.on_setting_change.connect(on_setting_change)
+	
 	set_render_layer(self)
 	for c : Node in $SubViewport.get_children():
 		if c is Weapon:

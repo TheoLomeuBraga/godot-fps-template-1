@@ -29,6 +29,7 @@ grow_vertical = 2
 texture = ExtResource("1_1u03v")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=698064579]
+visible = false
 
 [node name="dithering" type="ColorRect" parent="CanvasLayer" unique_id=1946156224]
 texture_filter = 1

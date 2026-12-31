@@ -124,6 +124,9 @@ func change_type(new_type : SettingsTypes) -> void:
 			option = create_option()
 			option.setup_as_slider(tr("camera sway"),"video_camera_sway",1.0,0.0,1.0,0.1)
 			
+			option = create_option()
+			option.setup_as_enum("3D scale","3D_scale",0,["classic",".25",".5",".75","1.0"])
+			
 			
 			set_close_func(change_type.bind(SettingsTypes.MENU))
 			set_reset_func(SettingsManager.reset_settings.bind("video"))

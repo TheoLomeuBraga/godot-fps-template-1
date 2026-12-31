@@ -1,4 +1,4 @@
-add screen size options
+fix sub viewport resolution
 
 add inventory ammon system
 
