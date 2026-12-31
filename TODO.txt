@@ -1,7 +1,5 @@
 add bullet holes
 
-add weapons put down animation
-
 implement test smg
 
 add inventory ammon system
