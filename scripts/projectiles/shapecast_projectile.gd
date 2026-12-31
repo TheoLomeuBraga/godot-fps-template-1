@@ -11,7 +11,7 @@ class_name ShapeCastProjectile
 
 @export var penetrations : int = 0
 
-@export var fx_scene : PackedScene = load("res://particles/hit_particle/hit_particle.tscn")
+@export var hit_fx_scene : PackedScene = load("res://particles/hit_particle/hit_particle.tscn")
 
 func _ready() -> void:
 	target_position = Vector3.ZERO
@@ -48,8 +48,8 @@ func _physics_process(delta: float) -> void:
 			var owner_id : int = target.shape_find_owner(shape_id)
 			var col_shape : CollisionShape3D = target.shape_owner_get_owner(owner_id)
 			
-			if not target is Player:
-				var fx_particle : GPUParticles3D = fx_scene.instantiate()
+			if not target is Player and hit_fx_scene:
+				var fx_particle : GPUParticles3D = hit_fx_scene.instantiate()
 				get_parent().add_child(fx_particle)
 				fx_particle.global_position = get_collision_point(i)
 				fx_particle.emitting = true

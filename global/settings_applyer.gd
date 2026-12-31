@@ -21,7 +21,7 @@ func on_setting_change(name:String,value:Variant) -> void:
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 		"3D_scale":
 			if value == 0:
-				get_tree().root.scaling_3d_scale = 300.0 / float(DisplayServer.screen_get_size().x)
+				get_tree().root.scaling_3d_scale = 400.0 / float(DisplayServer.screen_get_size().x)
 			else:
 				get_tree().root.scaling_3d_scale = value * .25
 		"controller_deadzone_left":

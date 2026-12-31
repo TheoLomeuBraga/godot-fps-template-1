@@ -37,7 +37,7 @@ ArmsSkinsManager="*uid://c3m8530md3unw"
 
 window/size/viewport_width=600
 window/size/viewport_height=400
-window/stretch/mode="canvas_items"
+window/stretch/mode="viewport"
 window/stretch/aspect="keep_height"
 
 [filesystem]
