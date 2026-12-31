@@ -1,6 +1,4 @@
-make screen size afect 3D display
-
-remove language options from acessibility
+add screen size options
 
 add inventory ammon system
 

@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://s8a5gxxvg64q" path="res://menus/hint/hint.tscn" id="27_q28gw"]
 [ext_resource type="Script" uid="uid://bg6qpmgiv5ory" path="res://player/player_settings_sync.gd" id="27_uw77l"]
 [ext_resource type="PackedScene" uid="uid://be0qprkejsf2x" path="res://menus/debug_menu/debug_menu.tscn" id="35_q28gw"]
+[ext_resource type="Script" uid="uid://3ctjue081uod" path="res://player/clock.gd" id="36_ge24q"]
 [ext_resource type="Script" uid="uid://btsh8smss3nru" path="res://player/fade_in_on_level_start.gd" id="37_pnw6m"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kqu6x"]
@@ -47,16 +48,6 @@ height = 1.0
 radial_segments = 4
 rings = 0
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_g4c7l"]
-viewport_path = NodePath("weapon_manager_layer/weapon_manager/SubViewport")
-
-[sub_resource type="GDScript" id="GDScript_bjvpn"]
-script/source = "extends Label
-
-func _process(delta: float) -> void:
-	text = str(get_tree().root.content_scale_size) + \"\\n\" + str($\"../weapon_manager_layer/weapon_manager/SubViewport\".size)
-"
-
 [node name="Player" type="CharacterBody3D" unique_id=696039800]
 collision_mask = 3
 script = ExtResource("1_65viv")
@@ -72,7 +63,6 @@ fov = 90.0
 near = 0.001
 
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="Camera3D" unique_id=2147351980]
-remote_path = NodePath("../../weapon_manager_layer/weapon_manager/SubViewport/template_pistol")
 
 [node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=220714997]
 target_position = Vector3(0, 0, -100)
@@ -129,19 +119,18 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 cast_shadow = 0
 mesh = SubResource("CylinderMesh_qjkh3")
 
-[node name="weapon_manager_layer" type="CanvasLayer" parent="." unique_id=1216368111]
-
-[node name="weapon_manager" type="TextureRect" parent="weapon_manager_layer" unique_id=1344401665]
+[node name="weapon_manager" type="SubViewportContainer" parent="." unique_id=816256220]
 texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("ViewportTexture_g4c7l")
+mouse_filter = 2
+stretch = true
 script = ExtResource("11_bjvpn")
 
-[node name="SubViewport" type="SubViewport" parent="weapon_manager_layer/weapon_manager" unique_id=1256335730]
+[node name="SubViewport" type="SubViewport" parent="weapon_manager" unique_id=1256335730]
 transparent_bg = true
 handle_input_locally = false
 scaling_3d_mode = 5
@@ -149,8 +138,7 @@ canvas_item_default_texture_filter = 0
 size = Vector2i(600, 400)
 render_target_update_mode = 4
 
-[node name="template_pistol" parent="weapon_manager_layer/weapon_manager/SubViewport" unique_id=192364274 instance=ExtResource("11_x7c3f")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+[node name="template_pistol" parent="weapon_manager/SubViewport" unique_id=192364274 instance=ExtResource("11_x7c3f")]
 visible = false
 
 [node name="Vignette" parent="." unique_id=697527882 instance=ExtResource("20_bjvpn")]
@@ -224,18 +212,19 @@ target_position = Vector3(0, -0.4, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.84150493, 0)
 target_position = Vector3(0, 0, -0.6)
 
-[node name="resolution_display" type="Label" parent="." unique_id=679456931]
-process_mode = 3
+[node name="clock" type="Label" parent="." unique_id=408326055]
+visible = false
+texture_filter = 1
 anchors_preset = -1
-anchor_left = 0.795
-anchor_top = 0.040000003
-anchor_right = 0.96500003
-anchor_bottom = 0.117000006
-offset_bottom = 0.19999695
-text = "1000x1000"
+anchor_right = 0.21700001
+anchor_bottom = 0.21000001
+offset_right = -0.2000122
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "10000"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = SubResource("GDScript_bjvpn")
+script = ExtResource("36_ge24q")
 
 [connection signal="timeout" from="PlayerMovement/steps/Timer" to="PlayerMovement/steps" method="play"]
 [connection signal="dead" from="Stats" to="PlayerMovement" method="die"]

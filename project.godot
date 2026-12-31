@@ -37,7 +37,7 @@ ArmsSkinsManager="*uid://c3m8530md3unw"
 
 window/size/viewport_width=600
 window/size/viewport_height=400
-window/stretch/mode="viewport"
+window/stretch/mode="canvas_items"
 window/stretch/aspect="keep_height"
 
 [filesystem]
@@ -866,7 +866,4 @@ lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
 lights_and_shadows/positional_shadow/soft_shadow_filter_quality=0
 shading/overrides/force_vertex_shading=true
 shading/overrides/force_lambert_over_burley=true
-scaling_3d/mode=5
-scaling_3d/mode.ios=5
-scaling_3d/mode.macos=5
 occlusion_culling/use_occlusion_culling=true

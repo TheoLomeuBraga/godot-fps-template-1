@@ -19,16 +19,6 @@ func on_setting_change(name:String,value:Variant) -> void:
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 			else:
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-		"video_screen_size":
-			var res_s : PackedStringArray = SettingsManager.screen_size_options[value].split("x")
-			var res : Vector2i = Vector2i(int(res_s[0]),int(res_s[1]))
-			get_tree().root.content_scale_size = res
-			get_tree().root.content_scale_factor = SettingsManager.ui_scale_for_resolution[value]
-		"video_stretch_viewport":
-			if value:
-				get_tree().root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP_HEIGHT
-			else:
-				get_tree().root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
 		"controller_deadzone_left":
 			for key:String in ["foward","back","left","right"]:
 				InputMap.action_set_deadzone(key,value)
