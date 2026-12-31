@@ -1,5 +1,3 @@
-add bullet holes
-
 implement test smg
 
 add inventory ammon system

@@ -12,6 +12,7 @@ class_name ShapeCastProjectile
 @export var penetrations : int = 0
 
 @export var hit_fx_scene : PackedScene = load("res://particles/hit_particle/hit_particle.tscn")
+@export var hit_wall_fx_scene : PackedScene = load("res://vfx/particles/generic_bullet_hole.tscn")
 
 func _ready() -> void:
 	target_position = Vector3.ZERO
@@ -49,10 +50,10 @@ func _physics_process(delta: float) -> void:
 			var col_shape : CollisionShape3D = target.shape_owner_get_owner(owner_id)
 			
 			if not target is Player and hit_fx_scene:
-				var fx_particle : GPUParticles3D = hit_fx_scene.instantiate()
+				var fx_particle : Node3D = hit_fx_scene.instantiate()
 				get_parent().add_child(fx_particle)
-				fx_particle.global_position = get_collision_point(i)
-				fx_particle.emitting = true
+				fx_particle.global_position = get_collision_point(i) + (get_collision_normal(i)*.05)
+				fx_particle.look_at(fx_particle.global_position - get_collision_normal(i))
 			
 			_hit_target(stats,col_shape)
 			
@@ -62,10 +63,16 @@ func _physics_process(delta: float) -> void:
 				penetrations-=1
 				add_exception(target)
 			else:
+				
 				queue_free()
 				return
 			
 		else:
+			if not target is Player and hit_wall_fx_scene:
+				var fx_particle : Node3D = hit_wall_fx_scene.instantiate()
+				get_parent().add_child(fx_particle)
+				fx_particle.global_position = get_collision_point(i) + (get_collision_normal(i)*.05)
+				fx_particle.look_at(fx_particle.global_position - get_collision_normal(i))
 			_hit_wall()
 			return
 	

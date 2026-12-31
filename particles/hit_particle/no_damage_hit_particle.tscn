@@ -26,9 +26,6 @@ albedo_texture = ExtResource("1_heyji")
 texture_filter = 0
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_cumbm"]
 material = SubResource("StandardMaterial3D_wnubv")
@@ -52,10 +49,11 @@ wait_time = 0.2
 one_shot = true
 autostart = true
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2077805071]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer3D" parent="." unique_id=262252174]
 stream = SubResource("AudioStreamRandomizer_1vahj")
 volume_db = -5.0
 autoplay = true
+max_distance = 50.0
 bus = &"SFX"
 
 [connection signal="timeout" from="DeathTimer" to="." method="queue_free"]
