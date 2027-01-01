@@ -4,6 +4,8 @@ add inventory ammon system
 
 add gameover sfx
 
+add hit low damage fx
+
 add ladder climb system
 
 optimize stats material animation

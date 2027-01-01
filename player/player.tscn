@@ -139,10 +139,10 @@ canvas_item_default_texture_filter = 0
 size = Vector2i(600, 400)
 render_target_update_mode = 4
 
-[node name="template_smg" parent="weapon_manager/SubViewport" unique_id=831866587 instance=ExtResource("12_g4c7l")]
+[node name="template_pistol" parent="weapon_manager/SubViewport" unique_id=192364274 instance=ExtResource("11_x7c3f")]
 visible = false
 
-[node name="template_pistol" parent="weapon_manager/SubViewport" unique_id=192364274 instance=ExtResource("11_x7c3f")]
+[node name="template_smg" parent="weapon_manager/SubViewport" unique_id=831866587 instance=ExtResource("12_g4c7l")]
 visible = false
 
 [node name="Vignette" parent="." unique_id=697527882 instance=ExtResource("20_bjvpn")]

@@ -12,6 +12,7 @@ class_name RayCastProjectile
 @export var penetrations : int = 0
 
 @export var hit_fx_scene : PackedScene = load("res://particles/hit_particle/hit_particle.tscn")
+#@export var hit_low_damage_fx_scene : PackedScene = preload("res://particles/hit_particle/no_damage_hit_particle.tscn")
 @export var hit_wall_fx_scene : PackedScene = load("res://vfx/particles/generic_bullet_hole.tscn")
 
 func get_stats(obj:Object) -> Stats:

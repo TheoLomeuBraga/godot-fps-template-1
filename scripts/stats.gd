@@ -1,11 +1,6 @@
 extends Node
 class_name Stats
 
-var enemy_hit_particle : PackedScene = preload("res://particles/hit_particle/hit_particle.tscn")
-var no_damage_hit_particle : PackedScene = preload("res://particles/hit_particle/no_damage_hit_particle.tscn")
-var player_hit_particle : PackedScene = preload("res://particles/hit_particle/player_hit_particle.tscn")
-
-
 signal healed(int)
 signal damaged()
 signal overkill(int)

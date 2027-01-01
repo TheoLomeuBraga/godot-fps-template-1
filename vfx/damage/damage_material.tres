@@ -5,5 +5,5 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_kdhqj")
-shader_parameter/albedo = Color(1, 0, 0, 1)
+shader_parameter/color = Color(0, 0, 0, 1)
 shader_parameter/fresnel_power = 0.0
