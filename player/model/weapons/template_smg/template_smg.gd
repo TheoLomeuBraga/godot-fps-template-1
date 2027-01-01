@@ -2,11 +2,14 @@ extends Weapon
 
 @onready var animation_player : AnimationPlayer = $AnimationPlayer
 
+@onready var muzle : Node3D = $arms/Skeleton3D/Bone/Marker3D
 @onready var muzle_particle : GPUParticles3D = $arms/Skeleton3D/Bone/Marker3D/GPUParticles3D
 @onready var muzle_audio : AudioStreamPlayer = $arms/Skeleton3D/Bone/Marker3D/AudioStreamPlayer
 
 @onready var max_ammon : int = 50
 var ammon : int = 50
+
+@export var bullet_model_scene : PackedScene = load("res://player/model/weapons/template_smg/projectile_model.tscn")
 
 func play_idle(name:String) -> void:
 	animation_player.play("idle")
@@ -47,15 +50,23 @@ func shot() -> void:
 		muzle_audio.play()
 		cool_down = .1
 		
-		var ray : RayCastProjectile = RayCastProjectile.new()
+		var ray : ShapeCastProjectile = ShapeCastProjectile.new()
+		ray.shape = SphereShape3D.new()
+		ray.shape.radius = .1
 		ray.add_exception(Player.player)
 		Player.player.get_parent().add_child(ray)
 		ray.global_position = Player.player.camera.global_position
 		ray.look_at(Player.player.camera.global_position+Player.player.camera.global_basis.z)
 		ray.damage = 10
+		ray.speed = 20.0
+		ray.margin = 0.2
 		ray.faction = GlobalEnums.Faction.FRIENDLY
 		ray.max_distance = 20
 		ray.rotation_degrees += Vector3(get_rand()*10,get_rand()*10,get_rand()*5)
+		
+		var effect : Node3D = bullet_model_scene.instantiate()
+		ray.add_child(effect)
+		effect.global_position = muzle.global_position
 		
 		ammon -= 1
 		

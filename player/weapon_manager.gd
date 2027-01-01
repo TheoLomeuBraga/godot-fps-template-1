@@ -27,7 +27,7 @@ func _ready() -> void:
 	SettingsManager.on_setting_change.connect(on_setting_change)
 	
 	set_render_layer(self)
-	for c : Node in $SubViewport.get_children():
+	for c : Node in $SubViewport/weapon_holder.get_children():
 		if c is Weapon:
 			c._unstore_gun()
 			break

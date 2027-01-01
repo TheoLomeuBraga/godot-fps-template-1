@@ -2,10 +2,12 @@ create wepon swap system
 
 add inventory ammon system
 
+add hit_low_damage_fx_scene to projectiles
+
 add gameover sfx
 
 add hit low damage fx
 
 add ladder climb system
 
-optimize stats material animation
+optimize apply_damage_effect material animation
