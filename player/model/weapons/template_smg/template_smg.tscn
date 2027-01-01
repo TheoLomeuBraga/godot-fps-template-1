@@ -1,11 +1,53 @@
 [gd_scene format=3 uid="uid://cmy37vn8xi168"]
 
 [ext_resource type="PackedScene" uid="uid://dbxq5rg7go8mt" path="res://player/model/weapons/template_smg/template_smg.glb" id="1_6y1ku"]
+[ext_resource type="AudioStream" uid="uid://bjmscm3l1lwti" path="res://sfx/pistol_shot.wav" id="2_g4jcd"]
+[ext_resource type="Script" uid="uid://b5qs0v1jhwg6n" path="res://player/model/weapons/template_smg/template_smg.gd" id="2_h0f8q"]
 [ext_resource type="Script" uid="uid://b3ppppednyrb3" path="res://scripts/skeleton/arm_sikin_spawner.gd" id="2_iaojr"]
 
-[node name="template_smg" unique_id=831866587 instance=ExtResource("1_6y1ku")]
+[sub_resource type="Gradient" id="Gradient_h0f8q"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.40563616, 0.5381696)
+colors = PackedColorArray(1, 1, 0, 1, 1, 0.33333334, 0, 1, 0, 0, 0, 0)
 
-[node name="Skeleton3D" parent="arms" parent_id_path=PackedInt32Array(1509310442) index="0" unique_id=210749205]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_10fkw"]
+gradient = SubResource("Gradient_h0f8q")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_apv1n"]
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("GradientTexture2D_10fkw")
+texture_filter = 0
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="Curve" id="Curve_04wk3"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.2351867, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_b6jtf"]
+curve = SubResource("Curve_04wk3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_p7y2w"]
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_b6jtf")
+
+[sub_resource type="QuadMesh" id="QuadMesh_eg0rw"]
+size = Vector2(0.25, 0.25)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_d06ci"]
+random_pitch = 1.7817973
+streams_count = 1
+stream_0/stream = ExtResource("2_g4jcd")
+
+[node name="template_smg" unique_id=831866587 instance=ExtResource("1_6y1ku")]
+script = ExtResource("2_h0f8q")
+
+[node name="Skeleton3D" parent="arms" parent_id_path=PackedInt32Array(1219229320) index="0" unique_id=1973601627]
 bones/0/position = Vector3(0.47704482, -0.7199197, 0.49803123)
 bones/1/position = Vector3(-0.47704482, -0.96072364, 0.083818644)
 bones/2/position = Vector3(0.14597155, -0.27414733, 0.28412703)
@@ -51,7 +93,23 @@ bones/49/rotation = Quaternion(0.5810925, 0.09753007, -0.11363448, 0.79994166)
 bones/50/rotation = Quaternion(0.4706945, -9.849931e-05, 0.00019819198, 0.88229626)
 bones/51/rotation = Quaternion(0.59906954, 0.018652935, 0.011986089, 0.80039006)
 
-[node name="Cube" parent="arms/Skeleton3D" index="2" unique_id=2036168966]
+[node name="Marker3D" type="Marker3D" parent="arms/Skeleton3D/Bone" parent_id_path=PackedInt32Array(534416846) index="1" unique_id=2007272470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.089, 0.307)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="arms/Skeleton3D/Bone/Marker3D" index="0" unique_id=1686375031]
+material_override = SubResource("StandardMaterial3D_apv1n")
+emitting = false
+amount = 1
+lifetime = 0.08
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_p7y2w")
+draw_pass_1 = SubResource("QuadMesh_eg0rw")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="arms/Skeleton3D/Bone/Marker3D" index="1" unique_id=877262397]
+stream = SubResource("AudioStreamRandomizer_d06ci")
+bus = &"SFX"
+
+[node name="Cube" parent="arms/Skeleton3D" index="2" unique_id=347139729]
 visible = false
 
 [node name="Camera3D" type="Camera3D" parent="." index="2" unique_id=500003373]
@@ -65,6 +123,7 @@ skeleton = NodePath("../arms/Skeleton3D")
 metadata/_custom_type_script = "uid://b3ppppednyrb3"
 
 [node name="cross" type="Control" parent="." index="5" unique_id=374588686]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -79,6 +138,21 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "(+)"
+text = "(     )"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ammon_count" type="Label" parent="." index="6" unique_id=2083343341]
+texture_filter = 1
+anchors_preset = -1
+anchor_left = 0.795
+anchor_top = 0.845
+anchor_right = 0.96500003
+anchor_bottom = 0.97
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "10"
 horizontal_alignment = 1
 vertical_alignment = 1

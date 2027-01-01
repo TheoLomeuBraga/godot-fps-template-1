@@ -52,19 +52,37 @@ light_bake_mode = 1
 [node name="MeshInstance3D" parent="Area3D" parent_id_path=PackedInt32Array(809324615) index="1" unique_id=1258591425]
 surface_material_override/0 = ExtResource("4_boldu")
 
-[node name="LightmapGI" type="LightmapGI" parent="." index="14" unique_id=2033164607]
+[node name="TestDumy5" parent="." index="12" unique_id=1462727494 instance=ExtResource("5_5nbqm")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 24.167362, 1, 8.326546)
+
+[node name="TestDumy6" parent="." index="13" unique_id=45042180 instance=ExtResource("5_5nbqm")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 22.167362, 1, 8.326546)
+
+[node name="TestDumy7" parent="." index="14" unique_id=1103220548 instance=ExtResource("5_5nbqm")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 20.167362, 1, 8.326546)
+
+[node name="TestDumy8" parent="." index="15" unique_id=234562183 instance=ExtResource("5_5nbqm")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 18.167362, 1, 8.326546)
+
+[node name="TestDumy9" parent="." index="16" unique_id=1077080525 instance=ExtResource("5_5nbqm")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 16.167362, 1, 8.326546)
+
+[node name="TestDumy10" parent="." index="17" unique_id=203428546 instance=ExtResource("5_5nbqm")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 14.167362, 1, 8.326546)
+
+[node name="LightmapGI" type="LightmapGI" parent="." index="20" unique_id=2033164607]
 quality = 0
 light_data = ExtResource("3_5v3tb")
 
-[node name="Turret" parent="." index="15" unique_id=1810376380 instance=ExtResource("4_5nbqm")]
+[node name="Turret" parent="." index="21" unique_id=1810376380 instance=ExtResource("4_5nbqm")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 29, 1, 9)
 damage = 25
 speed = -1.0
 
-[node name="TestDumy4" parent="." index="16" unique_id=1462727494 instance=ExtResource("5_5nbqm")]
+[node name="TestDumy4" parent="." index="22" unique_id=2110360678 instance=ExtResource("5_5nbqm")]
 transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 21.167362, 1, -5.6734548)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="17" unique_id=1614155685]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="23" unique_id=1614155685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 1, -5.5)
 mesh = SubResource("BoxMesh_ghtbd")
 surface_material_override/0 = SubResource("StandardMaterial3D_bjvpn")

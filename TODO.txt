@@ -1,8 +1,6 @@
-implement test smg
+create wepon swap system
 
 add inventory ammon system
-
-create wepon swap system
 
 add gameover sfx
 

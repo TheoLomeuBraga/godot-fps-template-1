@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://bfyobwpw3ksw6" path="res://player/interaction_manager.gd" id="9_8t03j"]
 [ext_resource type="Script" uid="uid://cnah5w2qk024a" path="res://player/weapon_manager.gd" id="11_bjvpn"]
 [ext_resource type="PackedScene" uid="uid://lbtpcv4f3yge" path="res://player/model/weapons/template_pistol/template_pistol.tscn" id="11_x7c3f"]
+[ext_resource type="PackedScene" uid="uid://cmy37vn8xi168" path="res://player/model/weapons/template_smg/template_smg.tscn" id="12_g4c7l"]
 [ext_resource type="Script" uid="uid://dpd01jqjejiah" path="res://player/health_save_ajust.gd" id="15_ge24q"]
 [ext_resource type="Script" uid="uid://d0rn1k6b703dx" path="res://player/health_text_display.gd" id="16_s7qer"]
 [ext_resource type="PackedScene" uid="uid://dorjo8ltyx0xu" path="res://player/feedback/damage_feedback.tscn" id="18_65viv"]
@@ -137,6 +138,9 @@ anisotropic_filtering_level = 0
 canvas_item_default_texture_filter = 0
 size = Vector2i(600, 400)
 render_target_update_mode = 4
+
+[node name="template_smg" parent="weapon_manager/SubViewport" unique_id=831866587 instance=ExtResource("12_g4c7l")]
+visible = false
 
 [node name="template_pistol" parent="weapon_manager/SubViewport" unique_id=192364274 instance=ExtResource("11_x7c3f")]
 visible = false

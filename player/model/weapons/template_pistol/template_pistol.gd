@@ -11,6 +11,15 @@ var ammon : int = 10
 func play_idle(name:String) -> void:
 	animation_player.play("idle")
 
+func _store_gun() -> void:
+	
+	animation_player.play("put_gun_down")
+	
+	await animation_player.animation_finished
+	
+	on_hands = false
+	gun_stored.emit()
+
 func _unstore_gun() -> void:
 	super()
 	animation_player.play("get_gun")
@@ -77,5 +86,7 @@ func _hand_state(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	visible = on_hands
+	$cross.visible = on_hands
+	$ammon_count.visible = on_hands
 	super(delta)
 	

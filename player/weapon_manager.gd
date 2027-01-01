@@ -30,3 +30,4 @@ func _ready() -> void:
 	for c : Node in $SubViewport.get_children():
 		if c is Weapon:
 			c._unstore_gun()
+			break
