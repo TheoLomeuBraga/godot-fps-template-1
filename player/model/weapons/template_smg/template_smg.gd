@@ -58,7 +58,7 @@ func shot() -> void:
 		ray.global_position = Player.player.camera.global_position
 		ray.look_at(Player.player.camera.global_position+Player.player.camera.global_basis.z)
 		ray.damage = 10
-		ray.speed = 20.0
+		ray.speed = 50.0
 		ray.margin = 0.2
 		ray.faction = GlobalEnums.Faction.FRIENDLY
 		ray.max_distance = 20
