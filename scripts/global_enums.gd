@@ -1,9 +1,20 @@
 extends Node
 class_name GlobalEnums
 
-enum InputDeviceTypes {KEYBOARD_MOUSE,CONTROLLER}
+enum InputDeviceTypes {
+	KEYBOARD_MOUSE = 0,
+	CONTROLLER = 1
+	}
 
-enum AmmonType {NONE,PISTOL,RIFLE,SHOTGUN,ENERGY,EXPLOSIVE}
+enum AmmonType {
+	NONE = 0,
+	PISTOL = 1,
+	RIFLE = 2,
+	SHOTGUN = 3
+	,ENERGY = 4
+	,EXPLOSIVE = 5
+	}
+
 const weapons_icons : Dictionary[GlobalEnums.AmmonType,String] = {
 	GlobalEnums.AmmonType.NONE: "res://icons/consumables/none.png",
 	GlobalEnums.AmmonType.PISTOL: "res://icons/consumables/bullet.png",
@@ -13,6 +24,16 @@ const weapons_icons : Dictionary[GlobalEnums.AmmonType,String] = {
 	GlobalEnums.AmmonType.EXPLOSIVE: "res://icons/consumables/explosive.png",
 }
 
-enum Faction {FRIENDLY,ENEMY,NONE}
-enum DamageTypes {NORMAL}
-enum KeyCards {RED,YELLOW,BLUE}
+enum Faction {
+	FRIENDLY = 0,
+	ENEMY = 1,
+	NONE = 2
+	}
+enum DamageTypes {
+	NORMAL = 0
+	}
+enum KeyCards {
+	RED = 0,
+	YELLOW = 1,
+	BLUE = 2
+	}

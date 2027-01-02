@@ -1,4 +1,4 @@
-add hit_low_damage_fx_scene to projectiles
+tag objects with groups
 
 create wepon swap system
 

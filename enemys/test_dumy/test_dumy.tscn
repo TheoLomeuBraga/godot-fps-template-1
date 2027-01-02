@@ -50,7 +50,6 @@ text = "hello"
 script = ExtResource("1_ec0n2")
 multplyer_areas = {
 NodePath("../head_col"): 2.0,
-NodePath("../legs_col"): 0.5,
 NodePath("../legs_col2"): 0.5
 }
 damage_type_multplyer = Dictionary[int, float]({

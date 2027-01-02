@@ -12,7 +12,7 @@ class_name RayCastProjectile
 @export var penetrations : int = 0
 
 @export var hit_fx_scene : PackedScene = load("res://particles/hit_particle/hit_particle.tscn")
-#@export var hit_low_damage_fx_scene : PackedScene = preload("res://particles/hit_particle/no_damage_hit_particle.tscn")
+@export var hit_low_damage_fx_scene : PackedScene = load("res://particles/hit_particle/no_damage_hit_particle.tscn")
 @export var hit_wall_fx_scene : PackedScene = load("res://vfx/particles/generic_bullet_hole.tscn")
 
 func get_stats(obj:Object) -> Stats:
@@ -50,8 +50,15 @@ func _physics_process(delta: float) -> void:
 		
 		_hit_target(stats,col_shape)
 		
-		if not target is Player and hit_fx_scene:
-			var fx_particle : Node3D = hit_fx_scene.instantiate()
+		var fx : PackedScene
+		var damage_mult : float = stats.calculate_damage_multplyer(damage_type,col_shape)
+		if damage_mult > .9:
+			fx = hit_fx_scene
+		else:
+			fx = hit_low_damage_fx_scene
+		
+		if not target is Player and fx:
+			var fx_particle : Node3D = fx.instantiate()
 			get_parent().add_child(fx_particle)
 			fx_particle.global_position = get_collision_point() + (get_collision_normal()*.05)
 			fx_particle.look_at(fx_particle.global_position - get_collision_normal())

@@ -85,8 +85,20 @@ static func get_stats_from_node(node : Node) -> Stats:
 	
 	return null
 
+func calculate_damage_multplyer(damage_type:GlobalEnums.DamageTypes=GlobalEnums.DamageTypes.NORMAL,area:CollisionShape3D=null) -> float:
+	var ret : float = 1.0
+	
+	if multplyer_areas.has(area):
+		ret *= multplyer_areas[area]
+	
+	if damage_type_multplyer.has(damage_type):
+		ret *= damage_type_multplyer[damage_type]
+	
+	
+	return ret
+
 func damage(amount:int,origen : Vector3,damage_type:GlobalEnums.DamageTypes=GlobalEnums.DamageTypes.NORMAL,area:CollisionShape3D=null) -> void:
-	var damage_mult : int = calculate_damage(100,damage_type,area)
+	
 	var _damage : int = calculate_damage(amount,damage_type,area)
 	
 	if _damage <= 0:
@@ -119,11 +131,11 @@ func damage(amount:int,origen : Vector3,damage_type:GlobalEnums.DamageTypes=Glob
 	
 	if use_damage_vfx:
 		
+		var damage_mult : float = calculate_damage_multplyer(damage_type,area)
+		
 		var damage_color:Color = Color.RED
-		if damage_mult < 99:
+		if damage_mult < .99:
 			damage_color = Color(0.2,0.2,0.2,1.0)
-		else:
-			damage_color = Color.RED
 		
 		vfx.play_hit_fx(damage_color)
 	
@@ -137,17 +149,7 @@ func instakill() -> void:
 	
 	dead.emit()
 
-func calculate_damage_multplyer(damage_type:GlobalEnums.DamageTypes=GlobalEnums.DamageTypes.NORMAL,area:CollisionShape3D=null) -> float:
-	var ret : float = 1.0
-	
-	if multplyer_areas.has(area):
-		ret *= multplyer_areas[area]
-	
-	if damage_type_multplyer.has(damage_type):
-		ret *= damage_type_multplyer[damage_type]
-	
-	
-	return ret
+
 
 func heal(amount:int) -> void:
 	
